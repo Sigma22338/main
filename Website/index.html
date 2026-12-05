@@ -185,7 +185,7 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0c10">
-<title>Spotify · Graphite Studio Ultimate</title>
+<title>Spotify</title>
 <link href="assets/icons/favicon.svg" rel="icon" type="image/svg+xml">
 <link href="assets/remixicon/remixicon.css" rel="stylesheet">
 <link href="core/skeleton.css?v=1" rel="stylesheet">
@@ -1553,7 +1553,7 @@ button:focus-visible,.nav-item:focus-visible,.pcard:focus-visible,.quick-tile:fo
 @media(max-width:700px){
   :root{--player-h:88px;--topbar-h:58px}
   .app{padding:8px;gap:8px}
-  aside.side{border-color:rgba(var(--accent-rgb),.18);background:linear-gradient(100deg,rgba(14,34,21,.99),rgba(8,19,12,.99));box-shadow:0 9px 24px rgba(0,0,0,.3)}
+  aside.side{border-color:rgba(var(--accent-rgb),.18);background:linear-gradient(100deg,rgba(20,21,25,.99),rgba(9,10,13,.99));box-shadow:0 9px 24px rgba(0,0,0,.3)}
   .nav-item.active{background:rgba(var(--accent-rgb),.16)}
   .player{border-radius:17px;padding:0 12px}
   .stg-overlay{padding:12px}
@@ -2161,6 +2161,125 @@ body.x-spectrum-hidden #x-spectrum-strip{display:none!important}
 body.x-spectrum-hidden .x-spectrum-strip{display:none!important}
 @media(max-width:390px){.x-viz-options{grid-template-columns:1fr}.x-viz-surface{align-items:flex-start;flex-direction:column}}
 </style>
+<style id="graphite-ultimate-plus-final">
+
+
+/* GRAPHITE STUDIO ULTIMATE+ — final unified theme, layout safety and motion layer. */
+:root{
+  --text-rgb:243,244,246;
+  --motion-scale:1;
+  --surface-glass:rgba(255,255,255,.045);
+  --panel-glass:rgba(17,18,23,.88);
+}
+html{scroll-behavior:smooth}
+body{color:var(--text)!important}
+/* Text picker coverage: override legacy fixed green-white/silver values from older layers. */
+.brand .name,h1.page-h,.section-title,.quick-tile .nm,.pcard .nm,
+.detail-hero .meta h2,.detail-hero .meta .by strong,.lib-row .meta .nm,
+.track-row .titlecell .nm,.np-now .nm,.lyrics-head .ttl,.stg-title,
+.stg-card-title,.pl-modal-t,.stg-preview-name,.searchbar input,
+.pl-modal-in,.x-theater-title{color:var(--text)!important}
+.nav-item,.lib-head,.section-meta,.see-all,.pcard .sub,.track-head,
+.track-row:not(.playing),.track-row .titlecell .ar,.track-row .album,
+.detail-hero .meta .by,.np-now .ar,.np-now .like,.np-buttons .btn,
+.np-extra,.np-progress,.lyrics-head .src,.lyrics-line:not(.active),
+.lyrics-empty,.lyrics-loading,.pl-mi:not(.danger),.pl-menu-h,
+.pl-modal-btn.ghost,.stg-subtitle,.stg-close,.stg-foot-note,
+.stg-card-hint,.stg-card-description,.stg-color-row,.stg-hex,
+.stg-fonts button,.stg-reset,.stg-preview-desc,.x-tools-caption,
+.x-tools-status,.x-tools-shortcuts,.x-theater-artist,.x-theater-footer{color:var(--text-dim)!important}
+.stg-btn{color:var(--accent)!important}
+.greeting,.np-extra .vol-wrap{color:var(--text-faint)!important}
+.lib-row .meta .sub,.lyrics-line.played:not(.active){color:var(--text-faint)!important}
+/* Accent propagation for states that older styles used fixed neutral shades for. */
+.nav-item.active,.nav-item.active i,.section-meta:hover,.see-all:hover,
+.detail-hero .meta .kind,.lyrics-line.active,.btn-icon.liked,
+.np-now .like.liked,.np-buttons .btn.on,.np-extra #np-lyrics-btn.active,
+.track-row.playing,.track-row.playing .titlecell .nm,
+.x-tools-section-title i,.x-theater-eyebrow,.stg-eyebrow,
+.stg-card-title i,.stg-preview-label{color:var(--accent)!important}
+.nav-item.active::before{background:var(--accent)!important}
+.quick-tile .play-fab,.pcard .play-fab,.btn-play-big,.np-buttons .play,
+.sfilter.on,.stg-done,.pl-modal-btn:not(.ghost),
+.x-tools-action.primary,.x-theater-control.play{
+  background:var(--accent-gradient)!important;color:var(--on-accent)!important;
+}
+.np-bar .fill,.vol-bar .fill,.x-theater-progress-fill{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 60%,white),var(--accent))!important;
+}
+#np-vol-icon,.np-bar .knob{color:var(--accent)!important;border-color:var(--accent)!important}
+.stg-overlay{background:rgba(4,5,7,.78)!important}
+.stg-dialog,.x-tools-panel,.x-theater-dialog,.pl-modal{
+  border-color:rgba(var(--accent-rgb),.25)!important;
+}
+/* Neutral legacy backgrounds: no stale green cast on narrow screens or panels. */
+@media(max-width:700px){
+  aside.side{background:linear-gradient(100deg,#141519,#090a0d)!important}
+}
+body.x-oled-mode aside.side{background:#050505!important}
+.stg-overlay{background:rgba(4,5,7,.78)!important}
+/* Refined movement and tactile feedback. */
+:root{--motion-ease:cubic-bezier(.2,.8,.2,1)}
+button,.nav-item,.pcard,.quick-tile,.track-row,.lib-row,.btn-icon,.icon-btn{
+  -webkit-tap-highlight-color:transparent;
+}
+button:active,.btn-icon:active,.icon-btn:active{transform:scale(.965)}
+.pcard .art,.quick-tile .art,.lib-row .art,.np-now .art{
+  will-change:transform,filter;
+}
+.pcard:hover .art{transform:scale(1.025) translateY(-1px);filter:saturate(1.08) contrast(1.025)}
+.quick-tile:hover .art{transform:scale(1.025)}
+.player{transition:box-shadow .32s var(--motion-ease),border-color .32s var(--motion-ease),background .32s var(--motion-ease)!important}
+.player:has(.np-buttons .play .ri-pause-fill){border-color:rgba(var(--accent-rgb),.25)}
+.np-bar .knob,.vol-bar .knob{transition:opacity .16s ease,transform .16s ease,box-shadow .16s ease}
+.np-bar:hover .knob,.vol-bar:hover .knob{box-shadow:0 0 0 5px rgba(var(--accent-rgb),.14),0 2px 8px rgba(0,0,0,.45)}
+.x-tools-panel,.stg-dialog,.x-theater-dialog{animation-duration:.38s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+.x-tools-panel.is-open,.stg-overlay.is-open,.x-theater-overlay.is-open{will-change:opacity,transform}
+@keyframes graphite-ultimate-sheen{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes graphite-ultimate-pulse{0%,100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}50%{box-shadow:0 0 24px rgba(var(--accent-rgb),.12)}}
+body.x-ultimate-playing .player{animation:graphite-ultimate-pulse 4.8s ease-in-out infinite}
+body.x-ultimate-playing .np-buttons .play{box-shadow:0 8px 24px rgba(var(--accent-rgb),.28),inset 0 1px 0 rgba(255,255,255,.34)!important}
+.x-ultimate-card{position:relative;overflow:hidden}
+.x-ultimate-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.035) 45%,transparent 70%);transform:translateX(-130%);transition:transform .75s var(--motion-ease)}
+.x-ultimate-card:hover::after{transform:translateX(130%)}
+.x-ultimate-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.x-ultimate-stat{padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025);min-width:0}
+.x-ultimate-stat strong{display:block;font-size:17px;font-weight:850;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--text)}
+.x-ultimate-stat span{display:block;margin-top:2px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint)}
+.x-ultimate-row{display:flex;align-items:center;gap:8px;margin-top:9px}
+.x-ultimate-row label{flex:1;min-width:0;color:var(--text-dim);font-size:10px;font-weight:750}
+.x-ultimate-row select,.x-ultimate-row button,.x-ultimate-export button{
+  min-height:34px;padding:7px 10px;border:1px solid var(--line-strong);border-radius:9px;
+  background:rgba(255,255,255,.045);color:var(--text);font:inherit;font-size:10px;font-weight:800;
+}
+.x-ultimate-row select{min-width:116px}
+.x-ultimate-row button.primary,.x-ultimate-export button.primary{background:var(--accent-gradient);color:var(--on-accent);border-color:transparent}
+.x-ultimate-row button:disabled{opacity:.42;cursor:not-allowed}
+.x-ultimate-help{margin-top:7px;color:var(--text-faint);font-size:9px;line-height:1.5}
+.x-ultimate-session-actions{display:flex;gap:7px;margin-top:9px}
+.x-ultimate-session-actions button{flex:1;min-height:31px}
+.x-ultimate-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.x-ultimate-preset{display:flex;align-items:center;gap:6px;min-width:0;padding:7px 6px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025);color:var(--text-dim);font-size:9px;font-weight:800;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.x-ultimate-preset:hover{transform:translateY(-2px);border-color:rgba(var(--accent-rgb),.4);background:rgba(var(--accent-rgb),.07)}
+.x-ultimate-preset i{width:13px;height:13px;flex:0 0 13px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.x-ultimate-export{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.x-ultimate-export button{flex:1}
+.x-ultimate-import{display:none}
+.x-ultimate-status{display:block;min-height:15px;margin-top:7px;color:var(--text-faint);font-size:9px}
+@media(max-width:520px){
+  .x-ultimate-presets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .x-ultimate-row{flex-wrap:wrap}
+  .x-ultimate-row label{flex-basis:100%}
+  .x-ultimate-row select{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+  body.x-ultimate-playing .player{animation:none!important}
+  .x-ultimate-card::after{display:none!important}
+}
+body.x-reduce-motion .player,body.x-reduce-motion .x-ultimate-card::after{animation:none!important}
+body.x-reduce-motion .pcard:hover .art,body.x-reduce-motion .quick-tile:hover .art{transform:none!important}
+
+</style>
 </head>
 <body>
 <div class="app">
@@ -2391,6 +2510,10 @@ body.x-spectrum-hidden .x-spectrum-strip{display:none!important}
   }
   function apply() {
     root.style.setProperty('--text', state.text);
+    var textChannels = rgb(state.text);
+    root.style.setProperty('--text-rgb', textChannels.join(','));
+    root.style.setProperty('--text-dim', 'rgba(' + textChannels.join(',') + ',.68)');
+    root.style.setProperty('--text-faint', 'rgba(' + textChannels.join(',') + ',.44)');
     root.style.setProperty('--accent', state.accent);
     var channels = rgb(state.accent);
     root.style.setProperty('--accent-rgb', channels.join(','));
@@ -3425,10 +3548,11 @@ body.x-spectrum-hidden .x-spectrum-strip{display:none!important}
     }
 
     var accent = currentAccent();
+    var accentRGB = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '139,143,153';
     var gradient = context2d.createLinearGradient(0, 0, 0, height);
-    gradient.addColorStop(0, '#ffffff');
-    gradient.addColorStop(.42, accent);
-    gradient.addColorStop(1, 'rgba(150,150,150,.48)');
+    gradient.addColorStop(0, 'rgba(' + accentRGB + ',.98)');
+    gradient.addColorStop(.48, accent);
+    gradient.addColorStop(1, 'rgba(' + accentRGB + ',.38)');
 
     context2d.clearRect(0, 0, width, height);
     var gap = width < 190 ? 1.2 : (width < 250 ? 1.6 : 2.0);
@@ -3479,7 +3603,7 @@ body.x-spectrum-hidden .x-spectrum-strip{display:none!important}
         }
 
         if (peaks[index] > .09) {
-          context2d.fillStyle = 'rgba(255,255,255,.62)';
+          context2d.fillStyle = 'rgba(' + accentRGB + ',.9)';
           var peakY = vizPrefs.mode === 'mirror'
             ? (height - peaks[index] * maxHeight) / 2
             : Math.max(0, height - peaks[index] * maxHeight - 1);
@@ -3609,5 +3733,394 @@ body.x-spectrum-hidden .x-spectrum-strip{display:none!important}
 })();
 </script>
 
+<script id="graphite-ultimate-plus-features">
+(function () {
+  'use strict';
+  if (window.__graphiteUltimatePlusLoaded) return;
+  window.__graphiteUltimatePlusLoaded = true;
+
+  var $ = function (selector, root) { return (root || document).querySelector(selector); };
+  var safeGet = function (key, fallback) {
+    try { var value = localStorage.getItem(key); return value == null ? fallback : value; } catch (_) { return fallback; }
+  };
+  var safeSet = function (key, value) { try { localStorage.setItem(key, value); } catch (_) {} };
+  var safeRemove = function (key) { try { localStorage.removeItem(key); } catch (_) {} };
+  var panel = $('#x-tools-panel');
+  var toast = $('.x-toast');
+  var bridge = window.__graphiteAudioBridge || {};
+  var fadeTimer = 0;
+  var fadeState = null;
+  var lastTrack = '';
+  var sessionSeconds = 0;
+  var tracksStarted = 0;
+  var sessionTick = 0;
+  var disposed = false;
+
+  function notify(message) {
+    if (toast) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(notify._timer);
+      notify._timer = setTimeout(function () { toast.classList.remove('show'); }, 2800);
+    }
+  }
+  function parseClock(value) {
+    if (!value) return null;
+    var parts = String(value).trim().split(':').map(Number);
+    if (!parts.length || parts.some(function (n) { return !Number.isFinite(n); })) return null;
+    return parts.reduce(function (total, n) { return total * 60 + n; }, 0);
+  }
+  function formatTime(total) {
+    total = Math.max(0, Math.floor(Number(total) || 0));
+    var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), sec = total % 60;
+    return h ? h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0') : m + ':' + String(sec).padStart(2, '0');
+  }
+  function trackIdentity() {
+    var title = ($('#np-title') && $('#np-title').textContent.trim()) || '';
+    var artist = ($('#np-artist') && $('#np-artist').textContent.trim()) || '';
+    return title && title !== 'Nothing playing' ? title + '\u0000' + artist : '';
+  }
+  function playerSaysPlaying() {
+    var icon = $('#np-play-icon');
+    return !!(icon && icon.classList.contains('ri-pause-fill'));
+  }
+  function audioCandidates() {
+    var list = [];
+    if (bridge.audio && typeof bridge.audio.playbackRate === 'number') list.push(bridge.audio);
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll('audio'), function (audio) {
+        if (list.indexOf(audio) < 0) list.push(audio);
+      });
+    } catch (_) {}
+    return list;
+  }
+  function getActiveAudio() {
+    var all = audioCandidates();
+    for (var i = 0; i < all.length; i++) if (!all[i].paused && !all[i].ended) return all[i];
+    return all[0] || null;
+  }
+  function currentSpeed() {
+    var value = Number(safeGet('spotify_graphite_playback_rate', '1'));
+    return [0.75,0.9,1,1.1,1.25,1.5,1.75,2].indexOf(value) >= 0 ? value : 1;
+  }
+  function setPlaybackRate(value, silent) {
+    var rate = Number(value);
+    if ([0.75,0.9,1,1.1,1.25,1.5,1.75,2].indexOf(rate) < 0) return;
+    safeSet('spotify_graphite_playback_rate', String(rate));
+    audioCandidates().forEach(function (audio) {
+      try {
+        audio.preservesPitch = true;
+        audio.webkitPreservesPitch = true;
+        audio.mozPreservesPitch = true;
+        audio.playbackRate = rate;
+        audio.defaultPlaybackRate = rate;
+      } catch (_) {}
+    });
+    if (speedSelect) speedSelect.value = String(rate);
+    if (!silent) notify('Playback speed set to ' + rate + '×');
+  }
+
+  var speedSelect = null;
+  var fadeSelect = null;
+  var fadeButton = null;
+  var sessionTimeEl = null;
+  var sessionTracksEl = null;
+  var sessionStatus = null;
+  if (panel) {
+    var section = document.createElement('section');
+    section.className = 'x-tools-section x-ultimate-features';
+    section.innerHTML =
+      '<div class="x-tools-section-head"><div class="x-tools-section-title"><i class="ri-sliders-3-line"></i> Playback studio</div><span class="x-tools-caption">Fine-tune your session</span></div>' +
+      '<div class="x-ultimate-row"><label for="x-ultimate-speed">Playback speed</label><select id="x-ultimate-speed"><option value="0.75">0.75× · Slow</option><option value="0.9">0.90×</option><option value="1">1.00× · Normal</option><option value="1.1">1.10×</option><option value="1.25">1.25×</option><option value="1.5">1.50×</option><option value="1.75">1.75×</option><option value="2">2.00× · Fast</option></select></div>' +
+      '<div class="x-ultimate-row"><label for="x-ultimate-fade">Fade out and pause</label><select id="x-ultimate-fade"><option value="5">5 seconds</option><option value="10" selected>10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option></select><button type="button" id="x-ultimate-fade-start" class="primary">Start fade</button><button type="button" id="x-ultimate-fade-cancel" disabled>Cancel</button></div>' +
+      '<div class="x-ultimate-help">Playback speed is applied to the app audio element. Fade-out gradually lowers volume, then pauses.</div>' +
+      '<div class="x-tools-section-head" style="margin-top:15px"><div class="x-tools-section-title"><i class="ri-pulse-line"></i> Listening session</div><span class="x-tools-caption">This tab only</span></div>' +
+      '<div class="x-ultimate-stats"><div class="x-ultimate-stat"><strong id="x-ultimate-session-time">0:00</strong><span>Time listening</span></div><div class="x-ultimate-stat"><strong id="x-ultimate-session-tracks">0</strong><span>Tracks started</span></div></div>' +
+      '<div class="x-ultimate-session-actions"><button type="button" id="x-ultimate-session-reset">Reset session</button><button type="button" id="x-ultimate-session-copy">Copy summary</button></div>' +
+      '<div class="x-ultimate-status" id="x-ultimate-session-status" role="status" aria-live="polite">Session tracking starts when music plays.</div>';
+    var viz = $('.x-viz-controls', panel);
+    if (viz && viz.nextSibling) panel.insertBefore(section, viz.nextSibling); else panel.appendChild(section);
+    speedSelect = $('#x-ultimate-speed', section);
+    fadeSelect = $('#x-ultimate-fade', section);
+    fadeButton = $('#x-ultimate-fade-start', section);
+    sessionTimeEl = $('#x-ultimate-session-time', section);
+    sessionTracksEl = $('#x-ultimate-session-tracks', section);
+    sessionStatus = $('#x-ultimate-session-status', section);
+    var cancelFade = $('#x-ultimate-fade-cancel', section);
+    speedSelect.value = String(currentSpeed());
+    speedSelect.addEventListener('change', function () { setPlaybackRate(speedSelect.value, false); });
+    var shortcutList = $('.x-tools-shortcuts', panel);
+    if (shortcutList && !$('.x-ultimate-speed-shortcut', shortcutList)) {
+      var speedShortcut = document.createElement('div');
+      speedShortcut.className = 'x-tools-shortcut x-ultimate-speed-shortcut';
+      speedShortcut.innerHTML = '<span>Playback speed</span><kbd>[ / ]</kbd>';
+      shortcutList.appendChild(speedShortcut);
+    }
+    fadeButton.addEventListener('click', function () { startFade(Number(fadeSelect.value)); });
+    cancelFade.addEventListener('click', function () { cancelFadeOut(true); });
+    $('#x-ultimate-session-reset', section).addEventListener('click', function () {
+      sessionSeconds = 0; tracksStarted = 0; lastTrack = trackIdentity();
+      persistSession(); updateSessionUI(); notify('Listening session reset');
+    });
+    $('#x-ultimate-session-copy', section).addEventListener('click', function () {
+      var summary = 'Graphite Studio listening session\nListening time: ' + formatTime(sessionSeconds) + '\nTracks started: ' + tracksStarted;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(function () { notify('Session summary copied'); }).catch(function () { notify(summary.replace(/\n/g, ' · ')); });
+      } else notify(summary.replace(/\n/g, ' · '));
+    });
+    function syncFadeUI(active) {
+      fadeButton.textContent = active ? 'Fading…' : 'Start fade';
+      fadeButton.disabled = !!active;
+      cancelFade.disabled = !active;
+    }
+  }
+  function getVolumeBarPercent() {
+    var fill = $('#np-vol-fill');
+    if (fill && fill.style.width) {
+      var number = parseFloat(fill.style.width);
+      if (Number.isFinite(number)) return Math.max(0, Math.min(100, number));
+    }
+    return 70;
+  }
+  function setVolumeBarPercent(percent) {
+    var bar = $('#np-volbar');
+    if (!bar) return false;
+    var rect = bar.getBoundingClientRect();
+    if (!rect.width) return false;
+    var x = rect.left + rect.width * Math.max(0, Math.min(100, percent)) / 100;
+    bar.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: x, clientY: rect.top + rect.height / 2 }));
+    return true;
+  }
+  function cancelFadeOut(showMessage) {
+    if (fadeTimer) clearInterval(fadeTimer);
+    fadeTimer = 0;
+    if (fadeState) {
+      if (fadeState.audio) { try { fadeState.audio.volume = fadeState.originalVolume; } catch (_) {} }
+      else if (fadeState.uiVolume != null) setVolumeBarPercent(fadeState.uiVolume);
+    }
+    fadeState = null;
+    if (fadeButton) {
+      fadeButton.textContent = 'Start fade'; fadeButton.disabled = false;
+      var cancel = $('#x-ultimate-fade-cancel'); if (cancel) cancel.disabled = true;
+    }
+    if (showMessage) notify('Fade-out cancelled; volume restored');
+  }
+  function startFade(seconds) {
+    cancelFadeOut(false);
+    if (![5,10,15,30].includes(seconds)) return;
+    var audio = getActiveAudio();
+    if (audio && (audio.paused || audio.ended)) audio = null;
+    var uiVolume = getVolumeBarPercent();
+    var original = audio ? audio.volume : uiVolume / 100;
+    if (!audio && !$('#np-volbar')) { notify('Volume control is not available'); return; }
+    fadeState = { audio: audio, originalVolume: original, uiVolume: audio ? null : uiVolume, track: trackIdentity(), started: performance.now(), duration: seconds * 1000 };
+    if (fadeButton) {
+      fadeButton.textContent = 'Fading…'; fadeButton.disabled = true;
+      var cancel = $('#x-ultimate-fade-cancel'); if (cancel) cancel.disabled = false;
+    }
+    fadeTimer = setInterval(function () {
+      if (!fadeState) return;
+      if (fadeState.track && trackIdentity() && fadeState.track !== trackIdentity()) {
+        cancelFadeOut(false); notify('Fade cancelled because the track changed'); return;
+      }
+      var progress = Math.min(1, (performance.now() - fadeState.started) / fadeState.duration);
+      var volume = fadeState.originalVolume * (1 - progress);
+      if (fadeState.audio) {
+        try { fadeState.audio.volume = Math.max(0, Math.min(1, volume)); } catch (_) {}
+      } else {
+        setVolumeBarPercent(volume * 100);
+      }
+      if (progress >= 1) {
+        var finished = fadeState;
+        clearInterval(fadeTimer); fadeTimer = 0; fadeState = null;
+        if (finished.audio) {
+          try { finished.audio.pause(); } catch (_) {}
+          setTimeout(function () { try { finished.audio.volume = finished.originalVolume; } catch (_) {} }, 150);
+        } else {
+          var icon = $('#np-play-icon');
+          if (icon && icon.classList.contains('ri-pause-fill')) {
+            var play = $('#np-play'); if (play) play.click();
+          }
+          setTimeout(function () { setVolumeBarPercent(finished.uiVolume); }, 180);
+        }
+        if (fadeButton) { fadeButton.textContent = 'Start fade'; fadeButton.disabled = false; }
+        var cancel = $('#x-ultimate-fade-cancel'); if (cancel) cancel.disabled = true;
+        notify('Fade complete — playback paused');
+      }
+    }, 50);
+    notify('Fading out over ' + seconds + ' seconds');
+  }
+
+  // Theme quick presets sit beside the custom accent picker and always use the existing settings handler.
+  var accentCard = $('.stg-card-accent');
+  if (accentCard && !$('.x-ultimate-presets', accentCard)) {
+    var presets = [
+      { name: 'Graphite', color: '#8b8f99' },
+      { name: 'Silver', color: '#c4c8d0' },
+      { name: 'Slate', color: '#626873' },
+      { name: 'Emerald', color: '#22dc6e' },
+      { name: 'Ice', color: '#38bdf8' },
+      { name: 'Violet', color: '#a78bfa' },
+      { name: 'Amber', color: '#fbbf24' },
+      { name: 'Mint', color: '#5eead4' }
+    ];
+    var presetWrap = document.createElement('div');
+    presetWrap.className = 'x-ultimate-presets';
+    presetWrap.setAttribute('aria-label', 'Quick accent presets');
+    presets.forEach(function (preset) {
+      var button = document.createElement('button');
+      button.type = 'button'; button.className = 'x-ultimate-preset';
+      button.innerHTML = '<i aria-hidden="true" style="background:' + preset.color + '"></i><span>' + preset.name + '</span>';
+      button.addEventListener('click', function () {
+        var input = $('.stg-overlay [data-color-input="accent"]');
+        if (!input) return;
+        input.value = preset.color;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        notify(preset.name + ' accent applied');
+      });
+      presetWrap.appendChild(button);
+    });
+    accentCard.appendChild(presetWrap);
+  }
+
+  // Export/import only whitelisted UI preferences; never evaluate imported content.
+  var settingsBody = $('.stg-body');
+  if (settingsBody && !$('#x-ultimate-backup')) {
+    var backup = document.createElement('section');
+    backup.className = 'stg-card'; backup.id = 'x-ultimate-backup';
+    backup.innerHTML = '<div class="stg-card-head"><div class="stg-card-title"><i class="ri-shield-check-line"></i> Preferences backup</div><span class="stg-card-hint">Portable settings</span></div>' +
+      '<p class="stg-card-description">Export your appearance and studio controls, or restore them on another browser.</p>' +
+      '<div class="x-ultimate-export"><button type="button" class="primary" id="x-ultimate-export">Export settings</button><button type="button" id="x-ultimate-import-trigger">Import settings</button></div>' +
+      '<input class="x-ultimate-import" id="x-ultimate-import-file" type="file" accept="application/json,.json">' +
+      '<span class="x-ultimate-status" id="x-ultimate-backup-status" role="status" aria-live="polite">Only Graphite Studio preferences are included.</span>';
+    settingsBody.appendChild(backup);
+    var allowedKeys = [
+      'spotify_text_color','spotify_accent','spotify_font','spotify_graphite_focus','spotify_graphite_compact',
+      'spotify_graphite_reduce_motion','spotify_graphite_ambient','spotify_graphite_viz_mode',
+      'spotify_graphite_viz_sensitivity','spotify_graphite_viz_beat','spotify_graphite_viz_enabled',
+      'spotify_graphite_surface','spotify_graphite_playback_rate'
+    ];
+    function readPrefs() {
+      var prefs = {};
+      allowedKeys.forEach(function (key) { var value = safeGet(key, null); if (value !== null) prefs[key] = value; });
+      return { app: 'Graphite Studio', schema: 1, exportedAt: new Date().toISOString(), preferences: prefs };
+    }
+    $('#x-ultimate-export', backup).addEventListener('click', function () {
+      try {
+        var blob = new Blob([JSON.stringify(readPrefs(), null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a'); link.href = url; link.download = 'graphite-studio-settings.json';
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        $('#x-ultimate-backup-status', backup).textContent = 'Settings backup exported.';
+      } catch (_) { $('#x-ultimate-backup-status', backup).textContent = 'Could not export settings in this browser.'; }
+    });
+    var fileInput = $('#x-ultimate-import-file', backup);
+    $('#x-ultimate-import-trigger', backup).addEventListener('click', function () { fileInput.click(); });
+    fileInput.addEventListener('change', function () {
+      var file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var payload = JSON.parse(String(reader.result || ''));
+          if (!payload || payload.schema !== 1 || !payload.preferences || typeof payload.preferences !== 'object') throw new Error('format');
+          var prefs = payload.preferences;
+          allowedKeys.forEach(function (key) {
+            if (Object.prototype.hasOwnProperty.call(prefs, key) && typeof prefs[key] === 'string' && prefs[key].length <= 120) safeSet(key, prefs[key]);
+          });
+          var accent = safeGet('spotify_accent', '#8b8f99');
+          var textColor = safeGet('spotify_text_color', '#f3f4f6');
+          if (/^#[0-9a-f]{6}$/i.test(accent)) {
+            var accentInput = $('.stg-overlay [data-color-input="accent"]');
+            if (accentInput) { accentInput.value = accent; accentInput.dispatchEvent(new Event('input', { bubbles: true })); }
+          }
+          if (/^#[0-9a-f]{6}$/i.test(textColor)) {
+            var textInput = $('.stg-overlay [data-color-input="text"]');
+            if (textInput) { textInput.value = textColor; textInput.dispatchEvent(new Event('input', { bubbles: true })); }
+          }
+          var font = safeGet('spotify_font', 'modern');
+          var fontButton = $('.stg-overlay [data-font="' + font + '"]'); if (fontButton) fontButton.click();
+          document.body.classList.toggle('x-focus-mode', safeGet('spotify_graphite_focus', '0') === '1');
+          document.body.classList.toggle('x-compact-mode', safeGet('spotify_graphite_compact', '0') === '1');
+          document.body.classList.toggle('x-reduce-motion', safeGet('spotify_graphite_reduce_motion', '0') === '1');
+          document.body.classList.toggle('x-oled-mode', safeGet('spotify_graphite_surface', 'graphite') === 'oled');
+          window.dispatchEvent(new CustomEvent('graphite-viz-settings', { detail: {
+            mode: safeGet('spotify_graphite_viz_mode', 'bars'),
+            sensitivity: Number(safeGet('spotify_graphite_viz_sensitivity', '1')),
+            beatPulse: safeGet('spotify_graphite_viz_beat', '1') !== '0',
+            enabled: safeGet('spotify_graphite_viz_enabled', '1') !== '0'
+          }}));
+          setPlaybackRate(safeGet('spotify_graphite_playback_rate', '1'), true);
+          $('#x-ultimate-backup-status', backup).textContent = 'Settings restored successfully.';
+          notify('Graphite Studio preferences imported');
+        } catch (_) {
+          $('#x-ultimate-backup-status', backup).textContent = 'That file is not a valid Graphite Studio settings backup.';
+        }
+        fileInput.value = '';
+      };
+      reader.onerror = function () { $('#x-ultimate-backup-status', backup).textContent = 'Could not read that file.'; fileInput.value = ''; };
+      reader.readAsText(file);
+    });
+  }
+
+  // Session state is tab-local. Only count active listening time and distinct tracks started.
+  try {
+    var savedSession = JSON.parse(sessionStorage.getItem('graphite_session_v1') || '{}');
+    sessionSeconds = Math.max(0, Math.min(604800, Number(savedSession.seconds) || 0));
+    tracksStarted = Math.max(0, Math.min(10000, Number(savedSession.tracks) || 0));
+    lastTrack = typeof savedSession.lastTrack === 'string' ? savedSession.lastTrack : '';
+  } catch (_) {}
+  function persistSession() {
+    try { sessionStorage.setItem('graphite_session_v1', JSON.stringify({ seconds: sessionSeconds, tracks: tracksStarted, lastTrack: lastTrack })); } catch (_) {}
+  }
+  function updateSessionUI() {
+    if (sessionTimeEl) sessionTimeEl.textContent = formatTime(sessionSeconds);
+    if (sessionTracksEl) sessionTracksEl.textContent = String(tracksStarted);
+    if (sessionStatus) sessionStatus.textContent = playerSaysPlaying() ? 'Listening session active.' : 'Paused — session time is saved in this tab.';
+  }
+  function sessionPulse() {
+    var identity = trackIdentity();
+    var playing = playerSaysPlaying() || audioCandidates().some(function (audio) { return !audio.paused && !audio.ended; });
+    if (playing) {
+      if (identity && identity !== lastTrack) { tracksStarted++; lastTrack = identity; }
+      sessionSeconds++;
+      document.body.classList.add('x-ultimate-playing');
+    } else {
+      document.body.classList.remove('x-ultimate-playing');
+    }
+    persistSession(); updateSessionUI();
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    var target = event.target;
+    var tag = target && target.tagName ? target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable)) return;
+    if (panel && panel.classList.contains('is-open') && tag === 'button') return;
+    if (event.key !== '[' && event.key !== ']') return;
+    var rates = [0.75,0.9,1,1.1,1.25,1.5,1.75,2];
+    var at = rates.indexOf(currentSpeed());
+    var next = Math.max(0, Math.min(rates.length - 1, at + (event.key === ']' ? 1 : -1)));
+    if (next !== at) { event.preventDefault(); setPlaybackRate(rates[next], false); }
+  });
+
+  setPlaybackRate(currentSpeed(), true);
+  sessionPulse();
+  var speedSyncId = setInterval(function () {
+    if (disposed) return;
+    var rate = currentSpeed();
+    audioCandidates().forEach(function (audio) {
+      try { if (Math.abs(audio.playbackRate - rate) > .001) audio.playbackRate = rate; } catch (_) {}
+    });
+  }, 1500);
+  sessionTick = setInterval(sessionPulse, 1000);
+  window.addEventListener('pagehide', function () {
+    disposed = true;
+    clearInterval(speedSyncId); clearInterval(sessionTick);
+    if (fadeTimer) clearInterval(fadeTimer);
+  }, { once: true });
+})();
+</script>
 </body>
 </html>
