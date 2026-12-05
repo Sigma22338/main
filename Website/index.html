@@ -185,7 +185,7 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0c10">
-<title>Spotify</title>
+<title>Spotify · Graphite Studio Ultimate</title>
 <link href="assets/icons/favicon.svg" rel="icon" type="image/svg+xml">
 <link href="assets/remixicon/remixicon.css" rel="stylesheet">
 <link href="core/skeleton.css?v=1" rel="stylesheet">
@@ -2069,6 +2069,98 @@ body.x-reduce-motion #player{transition:none!important}
 }
 </style>
 
+<style id="graphite-unified-theme-and-motion">
+/* Unified theme layer: every active/interactive accent follows the Appearance picker. */
+:root{
+  --accent-rgb:139,143,153;
+  --accent-soft:rgba(var(--accent-rgb),.12);
+  --accent-border:rgba(var(--accent-rgb),.24);
+  --accent-gradient:linear-gradient(135deg,color-mix(in srgb,var(--accent) 58%,white),var(--accent) 62%,color-mix(in srgb,var(--accent) 72%,black));
+  --theme-ease:cubic-bezier(.2,.8,.2,1);
+}
+html{color-scheme:dark}
+body{color:var(--text);background-image:radial-gradient(900px 520px at 82% -10%,rgba(var(--accent-rgb),.085),transparent 62%),radial-gradient(700px 520px at -5% 105%,rgba(var(--accent-rgb),.07),transparent 60%),linear-gradient(180deg,#090a0d,#070707 65%)}
+.brand .mark{background:var(--accent-gradient)!important;color:var(--on-accent)!important;box-shadow:0 8px 28px rgba(var(--accent-rgb),.25),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.nav-item.active{color:var(--text)!important;background:linear-gradient(100deg,rgba(var(--accent-rgb),.19),rgba(var(--accent-rgb),.045))!important;box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.16)!important}
+.nav-item.active::before{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 55%,white),var(--accent))!important;box-shadow:0 0 14px rgba(var(--accent-rgb),.72)!important}
+.nav-item:hover,.lib-head .add:hover,.lib-row.active,.lib-row:hover{border-color:rgba(var(--accent-rgb),.18)}
+.lib-row.active{box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.18)!important}
+.main-top .arrow:hover,.searchbar:focus-within{border-color:rgba(var(--accent-rgb),.42)!important;box-shadow:0 0 0 4px rgba(var(--accent-rgb),.10),0 10px 30px rgba(0,0,0,.22)!important}
+.searchbar i,.section-meta:hover,.see-all:hover,.detail-hero .meta .kind,.lyrics-line.active,.lyrics-head .src strong{color:var(--accent)!important}
+h1.page-h::before{color:var(--accent)!important}
+h1.page-h::after{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 18%,transparent),transparent)!important;box-shadow:0 0 22px rgba(var(--accent-rgb),.38)!important}
+.quick-tile:hover,.pcard:hover{border-color:rgba(var(--accent-rgb),.28)!important;box-shadow:0 18px 42px rgba(0,0,0,.25),0 0 26px rgba(var(--accent-rgb),.07)!important}
+.quick-tile .play-fab,.pcard .play-fab,.btn-play-big,.np-buttons .play,.stg-done,.pl-modal-btn:not(.ghost),.x-tools-action.primary,.x-theater-control.play{
+  background:var(--accent-gradient)!important;color:var(--on-accent)!important;
+  box-shadow:0 10px 28px rgba(var(--accent-rgb),.22),inset 0 1px 0 rgba(255,255,255,.32)!important
+}
+.sfilter.on{background:var(--accent-gradient)!important;color:var(--on-accent)!important;box-shadow:0 8px 22px rgba(var(--accent-rgb),.2)!important}
+.btn-icon.liked,.np-now .like.liked,.np-buttons .btn.on,.track-row.playing,.track-row.playing .titlecell .nm{color:var(--accent)!important}
+.track-row.playing{background:rgba(var(--accent-rgb),.075)!important}
+.np-bar .fill,.vol-bar .fill,.x-theater-progress-fill{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 45%,white),var(--accent))!important;box-shadow:0 0 12px rgba(var(--accent-rgb),.28)!important}
+.np-bar .knob{border:2px solid var(--accent);}
+.np-extra .icon-btn:hover,.np-extra #np-lyrics-btn.active,.x-tools-quick button:hover{color:var(--accent)!important}
+#np-vol-icon{color:var(--accent)}
+.stg-btn[aria-expanded="true"]{background:var(--accent-gradient)!important;color:var(--on-accent)!important}
+.stg-dialog::before{background:linear-gradient(90deg,transparent,var(--accent),transparent)!important}
+.stg-eyebrow,.stg-card-title i,.stg-preview-label{color:var(--accent)!important}
+.stg-card-accent{border-color:rgba(var(--accent-rgb),.26)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 0 22px rgba(var(--accent-rgb),.035)!important}
+.stg-sw span.on{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(var(--accent-rgb),.22),0 3px 10px rgba(0,0,0,.35)!important}
+.stg-fonts button.on{border-color:rgba(var(--accent-rgb),.58)!important;background:rgba(var(--accent-rgb),.13)!important;box-shadow:0 0 18px rgba(var(--accent-rgb),.08)!important}
+.stg-preview{border-color:rgba(var(--accent-rgb),.22)!important}
+.stg-preview-art{background:var(--accent-gradient)!important;color:var(--on-accent)!important;box-shadow:0 8px 22px rgba(var(--accent-rgb),.22)!important}
+.stg-done:hover,.pl-modal-btn:not(.ghost):hover,.np-buttons .play:hover{filter:brightness(1.09);box-shadow:0 13px 32px rgba(var(--accent-rgb),.3)!important}
+.x-tools-trigger:hover,.x-tools-toggle[aria-pressed="true"],.x-tools-quick button:hover{border-color:rgba(var(--accent-rgb),.32)!important;background:rgba(var(--accent-rgb),.10)!important}
+.x-tools-toggle[aria-pressed="true"]>i{color:var(--accent)!important}
+.x-theater-eyebrow,.x-theater-live::before{color:var(--accent)!important}
+.x-theater-live::before{background:var(--accent)!important}
+.x-theater-art{box-shadow:0 28px 70px rgba(0,0,0,.55),0 0 46px rgba(var(--accent-rgb),.16)!important}
+.x-spectrum-strip{border-color:rgba(var(--accent-rgb),.24)!important}
+.x-spectrum-strip.has-signal{box-shadow:0 0 18px rgba(var(--accent-rgb),.10),inset 0 1px 0 rgba(255,255,255,.06)!important}
+/* Custom text color now reaches titles that were previously hard-coded white. */
+.searchbar input,.pl-modal-in,.stg-preview-name{color:var(--text)!important}
+.brand .name,.section-title,h1.page-h,.quick-tile .nm,.pcard .nm,.detail-hero .meta h2,.track-row .titlecell .nm,.np-now .nm,.lyrics-head .ttl,.stg-title,.stg-card-title,.pl-modal-t,.x-tools-title,.x-theater-title{color:var(--text)!important}
+/* Smooth, restrained micro-interactions. */
+.nav-item,.lib-row,.pcard,.quick-tile,.track-row,.btn-icon,.icon-btn,.stg-btn,.stg-card,.x-tools-trigger,.x-tools-toggle,.x-spectrum-strip{
+  transition:color .2s var(--theme-ease),background .24s var(--theme-ease),border-color .22s var(--theme-ease),box-shadow .28s var(--theme-ease),transform .28s var(--theme-ease)!important
+}
+.pcard .art,.quick-tile .art,.np-now .art,.lib-row .art{transition:transform .42s var(--theme-ease),filter .35s ease,box-shadow .35s ease!important}
+.pcard:hover .art{transform:scale(1.018);filter:saturate(1.06)}
+.quick-tile:hover .art{filter:saturate(1.08)}
+body.x-studio-playing .np-now .art{animation:graphite-cover-breathe 5s ease-in-out infinite}
+body.x-audio-beat .player{box-shadow:0 18px 55px rgba(0,0,0,.46),0 0 26px rgba(var(--accent-rgb),.16),inset 0 1px 0 rgba(255,255,255,.06)!important}
+@keyframes graphite-cover-breathe{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 12px rgba(var(--accent-rgb),.06)}50%{box-shadow:0 10px 25px rgba(0,0,0,.4),0 0 24px rgba(var(--accent-rgb),.18)}}
+@keyframes graphite-soft-rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.main-pad .section{animation:graphite-soft-rise .48s var(--theme-ease) both}
+.main-pad .section:nth-of-type(2){animation-delay:.035s}.main-pad .section:nth-of-type(3){animation-delay:.07s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body.x-reduce-motion .np-now .art,body.x-reduce-motion .main-pad .section{animation:none!important}
+/* Optional OLED surface mode; accent and text colors remain dynamic. */
+body.x-oled-mode{background:#000!important}
+body.x-oled-mode .side-block,body.x-oled-mode main.main,body.x-oled-mode .player{background:#050505!important;border-color:rgba(255,255,255,.11)!important}
+body.x-oled-mode .main-top.scrolled{background:rgba(0,0,0,.96)!important}
+body.x-oled-mode .stg-dialog,body.x-oled-mode .x-tools-panel,body.x-oled-mode .x-theater-dialog{background:linear-gradient(155deg,#090909,#000)!important}
+body.x-spectrum-hidden #x-spectrum-strip{display:none!important}
+</style>
+<style id="graphite-ultimate-controls-style">
+.x-viz-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.x-viz-modes button,.x-viz-surface button{min-height:34px;padding:6px 9px;border:1px solid var(--line-strong);border-radius:9px;background:rgba(255,255,255,.035);color:var(--text-dim);font-size:10px;font-weight:850;transition:all .2s ease}
+.x-viz-modes button:hover,.x-viz-surface button:hover{border-color:rgba(var(--accent-rgb),.34);color:var(--text);background:rgba(var(--accent-rgb),.08)}
+.x-viz-modes button.on,.x-viz-surface button.on{background:var(--accent-gradient);border-color:transparent;color:var(--on-accent);box-shadow:0 6px 18px rgba(var(--accent-rgb),.17)}
+.x-viz-sensitivity{display:block;margin:12px 1px 10px;color:var(--text-dim);font-size:10px;font-weight:750}
+.x-viz-sensitivity>span{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.x-viz-sensitivity output{color:var(--accent);font-variant-numeric:tabular-nums}
+.x-viz-sensitivity input{display:block;width:100%;height:5px;accent-color:var(--accent);cursor:pointer}
+.x-viz-options{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.x-viz-options .x-tools-toggle{padding:9px 10px;font-size:10px}
+.x-viz-options .x-tools-toggle.is-on{border-color:rgba(var(--accent-rgb),.32);background:rgba(var(--accent-rgb),.10)}
+.x-viz-options .x-tools-toggle.is-on>i{color:var(--accent)}
+.x-viz-surface{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);color:var(--text-dim);font-size:10px;font-weight:800}
+.x-viz-surface>div{display:flex;gap:6px}
+.x-viz-surface button{min-height:30px;padding:5px 8px}
+body.x-spectrum-hidden .x-spectrum-strip{display:none!important}
+@media(max-width:390px){.x-viz-options{grid-template-columns:1fr}.x-viz-surface{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -3208,6 +3300,18 @@ body.x-reduce-motion #player{transition:none!important}
   var levels = new Float32Array(bars);
   var peaks = new Float32Array(bars);
   var frequencyData = null;
+  var waveData = null;
+  var vizPrefs = (function () {
+    function read(key, fallback) { try { var value = localStorage.getItem(key); return value == null ? fallback : value; } catch (_) { return fallback; } }
+    var mode = read('spotify_graphite_viz_mode', 'bars');
+    var sensitivity = Number(read('spotify_graphite_viz_sensitivity', '1'));
+    return {
+      mode: ['bars', 'mirror', 'wave'].indexOf(mode) >= 0 ? mode : 'bars',
+      sensitivity: Number.isFinite(sensitivity) ? Math.max(.55, Math.min(1.8, sensitivity)) : 1,
+      beatPulse: read('spotify_graphite_viz_beat', '1') !== '0',
+      enabled: read('spotify_graphite_viz_enabled', '1') !== '0'
+    };
+  })();
   var beatAverage = 0;
   var lastBeatAt = 0;
   var beatUntil = 0;
@@ -3264,7 +3368,7 @@ body.x-reduce-motion #player{transition:none!important}
     var to = Math.floor(minBin * Math.pow(maxBin / minBin, (index + 1) / bars));
     if (to <= from) to = from + 1;
     var raw = averageBins(data, from, to);
-    return Math.max(0, Math.min(1, Math.pow(Math.max(0, raw - 10) / 210, .82)));
+    return Math.max(0, Math.min(1, Math.pow(Math.max(0, raw - 10) / 210, .82) * vizPrefs.sensitivity));
   }
 
   function currentAccent() {
@@ -3288,6 +3392,21 @@ body.x-reduce-motion #player{transition:none!important}
       catch (_) { data = null; }
     } else {
       data = null;
+    }
+
+    if (!vizPrefs.enabled) {
+      context2d.clearRect(0, 0, width, height);
+      document.body.classList.remove('x-audio-beat');
+      strip.classList.remove('has-signal');
+      return;
+    }
+
+    if (playing && analyser && vizPrefs.mode === 'wave') {
+      var timeSize = analyser.fftSize || 2048;
+      if (!waveData || waveData.length !== timeSize) waveData = new Uint8Array(timeSize);
+      try { analyser.getByteTimeDomainData(waveData); } catch (_) { waveData = null; }
+    } else {
+      waveData = null;
     }
 
     var bass = data ? averageBins(data, 1, Math.min(7, data.length)) : 0;
@@ -3317,36 +3436,59 @@ body.x-reduce-motion #player{transition:none!important}
     var maxHeight = Math.max(3, height - 1);
     var hasSignal = false;
 
-    for (var index = 0; index < bars; index++) {
-      var target = data ? getBandValue(data, index) : 0;
-      // Fast attack and softer release make the bars feel connected to the music.
-      levels[index] = target > levels[index]
-        ? levels[index] * .2 + target * .8
-        : levels[index] * .78 + target * .22;
-      peaks[index] = Math.max(levels[index], peaks[index] - .014);
-      if (levels[index] > .055) hasSignal = true;
-
-      var barHeight = Math.max(1, levels[index] * maxHeight);
-      var x = index * (barWidth + gap);
-      var y = height - barHeight;
-      context2d.fillStyle = gradient;
-      var radius = Math.min(2, barWidth / 2, barHeight / 2);
-      if (typeof context2d.roundRect === 'function') {
-        context2d.beginPath();
-        context2d.roundRect(x, y, barWidth, barHeight, radius);
-        context2d.fill();
-      } else {
-        context2d.fillRect(x, y, barWidth, barHeight);
+    if (vizPrefs.mode === 'wave' && waveData && playing) {
+      context2d.beginPath();
+      var waveSignal = 0;
+      for (var wi = 0; wi < waveData.length; wi += 3) {
+        var wx = (wi / (waveData.length - 1)) * width;
+        var sample = (waveData[wi] - 128) / 128;
+        var wy = height / 2 + sample * height * .43;
+        if (wi === 0) context2d.moveTo(wx, wy); else context2d.lineTo(wx, wy);
+        if (Math.abs(sample) > .035) waveSignal++;
       }
+      context2d.strokeStyle = gradient;
+      context2d.lineWidth = 2;
+      context2d.lineJoin = 'round';
+      context2d.lineCap = 'round';
+      context2d.shadowColor = accent;
+      context2d.shadowBlur = 5;
+      context2d.stroke();
+      context2d.shadowBlur = 0;
+      hasSignal = waveSignal > 4;
+    } else {
+      for (var index = 0; index < bars; index++) {
+        var target = data ? getBandValue(data, index) : 0;
+        // Fast attack + eased release keep the meter musical without jitter.
+        levels[index] = target > levels[index]
+          ? levels[index] * .18 + target * .82
+          : levels[index] * .80 + target * .20;
+        peaks[index] = Math.max(levels[index], peaks[index] - .012);
+        if (levels[index] > .055) hasSignal = true;
 
-      // A tiny peak marker gives the spectrum more detail without visual clutter.
-      if (peaks[index] > .09) {
-        context2d.fillStyle = 'rgba(255,255,255,.62)';
-        context2d.fillRect(x, Math.max(0, height - peaks[index] * maxHeight - 1), barWidth, 1);
+        var barHeight = Math.max(1, levels[index] * maxHeight);
+        var x = index * (barWidth + gap);
+        var y = vizPrefs.mode === 'mirror' ? (height - barHeight) / 2 : height - barHeight;
+        context2d.fillStyle = gradient;
+        var radius = Math.min(2, barWidth / 2, barHeight / 2);
+        if (typeof context2d.roundRect === 'function') {
+          context2d.beginPath();
+          context2d.roundRect(x, y, barWidth, barHeight, radius);
+          context2d.fill();
+        } else {
+          context2d.fillRect(x, y, barWidth, barHeight);
+        }
+
+        if (peaks[index] > .09) {
+          context2d.fillStyle = 'rgba(255,255,255,.62)';
+          var peakY = vizPrefs.mode === 'mirror'
+            ? (height - peaks[index] * maxHeight) / 2
+            : Math.max(0, height - peaks[index] * maxHeight - 1);
+          context2d.fillRect(x, peakY, barWidth, 1);
+        }
       }
     }
 
-    document.body.classList.toggle('x-audio-beat', now < beatUntil);
+    document.body.classList.toggle('x-audio-beat', vizPrefs.beatPulse && now < beatUntil);
     strip.classList.toggle('has-signal', !!(playing && hasSignal));
 
     if (now - lastTitleUpdate > 650) {
@@ -3356,6 +3498,16 @@ body.x-reduce-motion #player{transition:none!important}
         : 'Live audio spectrum · Play a track to see bass, mids, treble, and beat activity';
     }
   }
+
+  window.addEventListener('graphite-viz-settings', function (event) {
+    var next = event && event.detail || {};
+    if (['bars', 'mirror', 'wave'].indexOf(next.mode) >= 0) vizPrefs.mode = next.mode;
+    if (Number.isFinite(Number(next.sensitivity))) vizPrefs.sensitivity = Math.max(.55, Math.min(1.8, Number(next.sensitivity)));
+    if (typeof next.beatPulse === 'boolean') vizPrefs.beatPulse = next.beatPulse;
+    if (typeof next.enabled === 'boolean') vizPrefs.enabled = next.enabled;
+    if (!vizPrefs.beatPulse) document.body.classList.remove('x-audio-beat');
+    resize();
+  });
 
   if (typeof ResizeObserver === 'function') {
     resizeObserver = new ResizeObserver(resize);
@@ -3375,6 +3527,85 @@ body.x-reduce-motion #player{transition:none!important}
     if (resizeObserver) resizeObserver.disconnect();
     document.body.classList.remove('x-audio-beat');
   }, { once: true });
+})();
+</script>
+
+<script id="graphite-studio-control-upgrade">
+(function () {
+  'use strict';
+  if (window.__graphiteControlUpgrade) return;
+  window.__graphiteControlUpgrade = true;
+  var panel = document.getElementById('x-tools-panel');
+  if (!panel) return;
+  var safeGet = function (key, fallback) { try { var value = localStorage.getItem(key); return value == null ? fallback : value; } catch (_) { return fallback; } };
+  var safeSet = function (key, value) { try { localStorage.setItem(key, value); } catch (_) {} };
+  var section = document.createElement('section');
+  section.className = 'x-tools-section x-viz-controls';
+  section.innerHTML =
+    '<div class="x-tools-section-head"><div class="x-tools-section-title"><i class="ri-sound-module-line"></i> Audio visualizer</div><span class="x-tools-caption">Live spectrum controls</span></div>' +
+    '<div class="x-viz-modes" role="group" aria-label="Visualizer style">' +
+      '<button type="button" data-viz-mode="bars">Bars</button><button type="button" data-viz-mode="mirror">Mirror</button><button type="button" data-viz-mode="wave">Wave</button>' +
+    '</div>' +
+    '<label class="x-viz-sensitivity"><span><span>Audio sensitivity</span><output id="x-viz-sensitivity-value">100%</output></span><input id="x-viz-sensitivity" type="range" min="55" max="180" step="5" value="100"></label>' +
+    '<div class="x-viz-options"><button type="button" id="x-viz-beat" class="x-tools-toggle"><span><i class="ri-pulse-line"></i> Beat glow</span><i class="ri-toggle-line"></i></button><button type="button" id="x-viz-visible" class="x-tools-toggle"><span><i class="ri-eye-line"></i> Show visualizer</span><i class="ri-toggle-line"></i></button></div>' +
+    '<div class="x-viz-surface"><span>Surface</span><div><button type="button" data-surface="graphite">Graphite</button><button type="button" data-surface="oled">OLED black</button></div></div>';
+  var timerSection = panel.querySelector('.x-tools-section');
+  if (timerSection && timerSection.nextSibling) panel.insertBefore(section, timerSection.nextSibling); else panel.appendChild(section);
+
+  var prefs = {
+    mode: safeGet('spotify_graphite_viz_mode', 'bars'),
+    sensitivity: Math.max(55, Math.min(180, Number(safeGet('spotify_graphite_viz_sensitivity', '1')) * 100)),
+    beatPulse: safeGet('spotify_graphite_viz_beat', '1') !== '0',
+    enabled: safeGet('spotify_graphite_viz_enabled', '1') !== '0',
+    surface: safeGet('spotify_graphite_surface', 'graphite')
+  };
+  if (['bars','mirror','wave'].indexOf(prefs.mode) < 0) prefs.mode = 'bars';
+  if (!Number.isFinite(prefs.sensitivity)) prefs.sensitivity = 100;
+  if (prefs.surface !== 'oled') prefs.surface = 'graphite';
+
+  function emit() {
+    safeSet('spotify_graphite_viz_mode', prefs.mode);
+    safeSet('spotify_graphite_viz_sensitivity', String(prefs.sensitivity / 100));
+    safeSet('spotify_graphite_viz_beat', prefs.beatPulse ? '1' : '0');
+    safeSet('spotify_graphite_viz_enabled', prefs.enabled ? '1' : '0');
+    safeSet('spotify_graphite_surface', prefs.surface);
+    document.body.classList.toggle('x-spectrum-hidden', !prefs.enabled);
+    document.body.classList.toggle('x-oled-mode', prefs.surface === 'oled');
+    window.dispatchEvent(new CustomEvent('graphite-viz-settings', { detail: {
+      mode: prefs.mode, sensitivity: prefs.sensitivity / 100, beatPulse: prefs.beatPulse, enabled: prefs.enabled
+    }}));
+    sync();
+  }
+  function sync() {
+    section.querySelectorAll('[data-viz-mode]').forEach(function (button) {
+      var active = button.getAttribute('data-viz-mode') === prefs.mode;
+      button.classList.toggle('on', active); button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    var range = section.querySelector('#x-viz-sensitivity');
+    var output = section.querySelector('#x-viz-sensitivity-value');
+    if (range) range.value = String(prefs.sensitivity);
+    if (output) output.textContent = prefs.sensitivity + '%';
+    var beat = section.querySelector('#x-viz-beat');
+    var visible = section.querySelector('#x-viz-visible');
+    if (beat) { beat.setAttribute('aria-pressed', prefs.beatPulse ? 'true' : 'false'); beat.classList.toggle('is-on', prefs.beatPulse); }
+    if (visible) { visible.setAttribute('aria-pressed', prefs.enabled ? 'true' : 'false'); visible.classList.toggle('is-on', prefs.enabled); }
+    section.querySelectorAll('[data-surface]').forEach(function (button) {
+      var active = button.getAttribute('data-surface') === prefs.surface;
+      button.classList.toggle('on', active); button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+  section.querySelectorAll('[data-viz-mode]').forEach(function (button) {
+    button.addEventListener('click', function () { prefs.mode = button.getAttribute('data-viz-mode'); emit(); });
+  });
+  section.querySelector('#x-viz-sensitivity').addEventListener('input', function (event) {
+    prefs.sensitivity = Math.max(55, Math.min(180, Number(event.target.value) || 100)); emit();
+  });
+  section.querySelector('#x-viz-beat').addEventListener('click', function () { prefs.beatPulse = !prefs.beatPulse; emit(); });
+  section.querySelector('#x-viz-visible').addEventListener('click', function () { prefs.enabled = !prefs.enabled; emit(); });
+  section.querySelectorAll('[data-surface]').forEach(function (button) {
+    button.addEventListener('click', function () { prefs.surface = button.getAttribute('data-surface'); emit(); });
+  });
+  emit();
 })();
 </script>
 
