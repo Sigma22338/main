@@ -3893,397 +3893,357 @@ body.x-reduce-motion .pcard:hover .art,body.x-reduce-motion .quick-tile:hover .a
 })();
 </script>
 
-<script id="graphite-ultimate-plus-features">
+<!-- ===== GRAPHITE ENHANCE PACK =====
+     Paste this whole block directly above </body> (after the last <script>).
+     Additive only: core player, search and playlist logic are not modified. -->
+<style id="graphite-enhance-style">
+main.main{scroll-behavior:smooth;overscroll-behavior:contain}
+.section{content-visibility:auto;contain-intrinsic-size:auto 320px}
+/* staggered entrance (backwards fill so hover transforms keep working) */
+@keyframes xeIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes xeRow{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.xe-in{animation:xeIn .55s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*38ms)}
+.xe-row{animation:xeRow .45s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*24ms)}
+/* ripple */
+.xe-rip-host{position:relative;overflow:hidden}
+.xe-rip{position:absolute;border-radius:50%;pointer-events:none;background:rgba(var(--accent-rgb,139,143,153),.38);transform:scale(0);animation:xeRip .6s ease-out forwards}
+@keyframes xeRip{to{transform:scale(1);opacity:0}}
+/* track swap */
+@keyframes xeSwap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.xe-swap{animation:xeSwap .4s cubic-bezier(.22,1,.36,1)}
+@keyframes xeArt{0%{transform:scale(.86) rotate(-3deg);opacity:.4}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+.xe-art{animation:xeArt .55s cubic-bezier(.22,1,.36,1)}
+/* like pop + hearts */
+@keyframes xePop{0%{transform:scale(1)}35%{transform:scale(1.45)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+.xe-pop{animation:xePop .45s cubic-bezier(.22,1,.36,1)}
+.xe-heart{position:fixed;z-index:2147483100;pointer-events:none;color:var(--accent);font-size:16px;animation:xeHeart .9s ease-out forwards}
+@keyframes xeHeart{to{transform:translate(var(--dx),-70px) scale(.4);opacity:0}}
+/* seek bar: bigger hit area, drag state, hover time */
+.np-bar,.vol-bar{touch-action:none}
+.np-bar::before,.vol-bar::before{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.np-bar,.vol-bar{transition:height .15s ease}
+.np-bar:hover,.vol-bar:hover,.np-bar.xe-drag,.vol-bar.xe-drag{height:8px}
+.np-bar.xe-drag .knob{opacity:1;transform:translate(-50%,-50%) scale(1.25)}
+.xe-tip{position:fixed;z-index:2147483200;padding:4px 8px;border-radius:7px;background:rgba(10,11,15,.95);border:1px solid rgba(var(--accent-rgb,139,143,153),.3);color:var(--text);font:700 11px var(--font);font-variant-numeric:tabular-nums;pointer-events:none;opacity:0;transform:translate(-50%,-6px);transition:opacity .12s}
+.xe-tip.show{opacity:1}
+/* back to top */
+.xe-top{position:fixed;right:30px;bottom:calc(var(--player-h,104px) + 34px);z-index:40;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(var(--accent-rgb,139,143,153),.35);background:rgba(17,19,24,.92);color:var(--accent);font-size:20px;backdrop-filter:blur(14px);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1)}
+.xe-top.show{opacity:1;transform:none;pointer-events:auto}
+.xe-top:hover{background:var(--accent);color:var(--on-accent)}
+/* queue drawer */
+.xe-queue{position:fixed;z-index:60;top:14px;right:14px;bottom:calc(var(--player-h,104px) + 28px);width:min(380px,calc(100vw - 28px));display:flex;flex-direction:column;border:1px solid rgba(var(--accent-rgb,139,143,153),.25);border-radius:22px;background:linear-gradient(155deg,rgba(26,29,37,.98),rgba(10,12,16,.99));box-shadow:0 30px 90px rgba(0,0,0,.65);backdrop-filter:blur(24px);transform:translateX(calc(100% + 30px));opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s;overflow:hidden}
+.xe-queue.open{transform:none;opacity:1}
+.xe-q-head{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 10px}
+.xe-q-head h3{margin:0;font:800 20px var(--display);letter-spacing:-.03em;color:var(--text)}
+.xe-q-head small{color:var(--text-faint);font-size:11px;display:block;margin-top:2px}
+.xe-q-x{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--text-dim);font-size:18px;display:grid;place-items:center}
+.xe-q-x:hover{background:rgba(255,255,255,.12);color:var(--text)}
+.xe-q-list{flex:1;overflow-y:auto;padding:4px 10px 14px;scrollbar-width:thin}
+.xe-q-row{display:flex;align-items:center;gap:11px;padding:8px;border-radius:12px;cursor:pointer;transition:background .15s,transform .2s}
+.xe-q-row:hover{background:rgba(var(--accent-rgb,139,143,153),.09);transform:translateX(3px)}
+.xe-q-row.cur{background:rgba(var(--accent-rgb,139,143,153),.15);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb,139,143,153),.25)}
+.xe-q-row .th{width:42px;height:42px;border-radius:9px;flex:0 0 42px;background:var(--surface-2) center/cover no-repeat}
+.xe-q-row .tx{min-width:0;flex:1}
+.xe-q-row .nm{font-size:13px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xe-q-row.cur .nm{color:var(--accent)}
+.xe-q-row .ar{font-size:11px;color:var(--text-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xe-q-row .rm{width:28px;height:28px;border-radius:8px;color:var(--text-faint);opacity:0;display:grid;place-items:center;transition:opacity .15s}
+.xe-q-row:hover .rm{opacity:1}.xe-q-row .rm:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.xe-q-empty{padding:50px 20px;text-align:center;color:var(--text-faint);font-size:13px}
+/* command palette */
+.xe-pal{position:fixed;inset:0;z-index:2147483300;display:grid;place-items:start center;padding-top:14vh;background:rgba(4,5,8,.7);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.xe-pal.open{opacity:1;visibility:visible}
+.xe-pal-box{width:min(560px,calc(100vw - 28px));border-radius:20px;border:1px solid rgba(var(--accent-rgb,139,143,153),.3);background:linear-gradient(155deg,#20232b,#0e1015);box-shadow:0 40px 110px rgba(0,0,0,.75);overflow:hidden;transform:translateY(-14px) scale(.98);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.xe-pal.open .xe-pal-box{transform:none}
+.xe-pal-in{width:100%;padding:18px 20px;font-size:16px;color:var(--text);border-bottom:1px solid var(--line)}
+.xe-pal-in::placeholder{color:var(--text-faint)}
+.xe-pal-list{max-height:min(48vh,380px);overflow-y:auto;padding:8px}
+.xe-pal-it{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;cursor:pointer;color:var(--text-dim);font-size:13px;font-weight:700}
+.xe-pal-it i{font-size:18px;color:var(--accent)}
+.xe-pal-it span:last-child{margin-left:auto;font-size:10px;color:var(--text-faint);font-weight:600}
+.xe-pal-it.sel{background:rgba(var(--accent-rgb,139,143,153),.15);color:var(--text)}
+.xe-pal-foot{padding:9px 16px;border-top:1px solid var(--line);color:var(--text-faint);font-size:10px}
+/* playing equalizer on active track number */
+.track-row.playing .num{font-size:0}
+.track-row.playing .num::after{content:"";display:inline-block;width:14px;height:14px;background:linear-gradient(var(--accent),var(--accent)) 0 100%/3px 40% no-repeat,linear-gradient(var(--accent),var(--accent)) 50% 100%/3px 70% no-repeat,linear-gradient(var(--accent),var(--accent)) 100% 100%/3px 50% no-repeat;animation:xeEq .9s ease-in-out infinite alternate}
+@keyframes xeEq{to{background-size:3px 90%,3px 30%,3px 80%}}
+body:not(.x-studio-playing) .track-row.playing .num::after{animation-play-state:paused}
+/* hero parallax readiness */
+.detail-hero .art{will-change:transform}
+body.x-reduce-motion .xe-in,body.x-reduce-motion .xe-row,body.x-reduce-motion .xe-swap,body.x-reduce-motion .xe-art{animation:none}
+@media(prefers-reduced-motion:reduce){.xe-in,.xe-row,.xe-swap,.xe-art,.xe-rip,.xe-pop{animation:none!important}.xe-queue,.xe-top{transition:none}}
+@media(max-width:700px){.xe-top{right:14px;bottom:calc(var(--player-h,88px) + 84px)}.xe-queue{top:8px;right:8px;bottom:calc(var(--player-h,88px) + 78px)}}
+</style>
+<script id="graphite-enhance-script">
 (function () {
   'use strict';
-  if (window.__graphiteUltimatePlusLoaded) return;
-  window.__graphiteUltimatePlusLoaded = true;
+  if (window.__graphiteEnhance) return;
+  window.__graphiteEnhance = true;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var get = function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
+  var set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  var toast = function (m) { try { if (typeof plToast === 'function') plToast(m); } catch (e) {} };
+  var main = $('#main'), content = $('#content');
+  var calm = function () { return matchMedia('(prefers-reduced-motion:reduce)').matches || document.body.classList.contains('x-reduce-motion'); };
+  function typing(e) {
+    var t = e.target, g = t && t.tagName ? t.tagName.toLowerCase() : '';
+    return g === 'input' || g === 'textarea' || g === 'select' || (t && t.isContentEditable);
+  }
 
-  var $ = function (selector, root) { return (root || document).querySelector(selector); };
-  var safeGet = function (key, fallback) {
-    try { var value = localStorage.getItem(key); return value == null ? fallback : value; } catch (_) { return fallback; }
-  };
-  var safeSet = function (key, value) { try { localStorage.setItem(key, value); } catch (_) {} };
-  var safeRemove = function (key) { try { localStorage.removeItem(key); } catch (_) {} };
-  var panel = $('#x-tools-panel');
-  var toast = $('.x-toast');
-  var bridge = window.__graphiteAudioBridge || {};
-  var fadeTimer = 0;
-  var fadeState = null;
-  var lastTrack = '';
-  var sessionSeconds = 0;
-  var tracksStarted = 0;
-  var sessionTick = 0;
-  var disposed = false;
+  /* 1. Staggered entrance whenever the core re-renders #content / sidebar */
+  function stagger(root) {
+    if (calm() || !root) return;
+    var n = 0;
+    $$('.quick-tile,.pcard,.sk-list-row', root).forEach(function (el) { el.style.setProperty('--i', Math.min(n++, 16)); el.classList.add('xe-in'); });
+    n = 0;
+    $$('.track-row', root).forEach(function (el) { el.style.setProperty('--i', Math.min(n++, 18)); el.classList.add('xe-row'); });
+    var h = $('.detail-hero', root); if (h) h.classList.add('xe-in');
+  }
+  if (content) {
+    new MutationObserver(function () { stagger(content); }).observe(content, { childList: true });
+    stagger(content);
+  }
+  var lib = $('#lib-list');
+  if (lib) new MutationObserver(function () {
+    if (calm()) return; var n = 0;
+    $$('.lib-row', lib).forEach(function (el) { el.style.setProperty('--i', Math.min(n++, 10)); el.classList.add('xe-row'); });
+  }).observe(lib, { childList: true });
 
-  function notify(message) {
-    if (toast) {
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(notify._timer);
-      notify._timer = setTimeout(function () { toast.classList.remove('show'); }, 2800);
+  /* 2. Ripple on interactive controls */
+  var RIP = '.nav-item,.np-buttons .btn,.sfilter,.pl-modal-btn,.icon-btn,.arrow,.btn-play-big,.stg-btn,.x-tools-trigger,.lib-head .add';
+  document.addEventListener('pointerdown', function (e) {
+    if (calm() || e.button) return;
+    var el = e.target.closest ? e.target.closest(RIP) : null;
+    if (!el) return;
+    el.classList.add('xe-rip-host');
+    var r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+    var s = document.createElement('span'); s.className = 'xe-rip';
+    s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+    el.appendChild(s); setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 650);
+  }, { passive: true });
+
+  /* 3. Draggable seek + volume bars with hover time tooltip */
+  var tip = document.createElement('div'); tip.className = 'xe-tip'; document.body.appendChild(tip);
+  function ratioOf(bar, e) { var r = bar.getBoundingClientRect(); return r.width ? Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) : 0; }
+  function fire(bar, x) {
+    var r = bar.getBoundingClientRect();
+    bar.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: x, clientY: r.top + r.height / 2 }));
+  }
+  function dragify(bar, isSeek) {
+    if (!bar) return;
+    var active = false, raf = 0, lastX = 0;
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      active = true; lastX = e.clientX; bar.classList.add('xe-drag');
+      try { bar.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    bar.addEventListener('pointermove', function (e) {
+      var rt = ratioOf(bar, e);
+      if (isSeek) {
+        var dur = (typeof audio !== 'undefined' && isFinite(audio.duration)) ? audio.duration : 0;
+        if (dur) {
+          var s = Math.floor(dur * rt);
+          tip.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+          tip.style.left = e.clientX + 'px'; tip.style.top = (bar.getBoundingClientRect().top - 26) + 'px'; tip.classList.add('show');
+        }
+      }
+      if (!active) return;
+      lastX = e.clientX;
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; fire(bar, lastX); });
+    });
+    function end(e) { if (!active) return; active = false; bar.classList.remove('xe-drag'); try { bar.releasePointerCapture(e.pointerId); } catch (x) {} }
+    bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+    bar.addEventListener('pointerleave', function () { tip.classList.remove('show'); });
+  }
+  dragify($('#np-bar'), true); dragify($('#np-volbar'), false);
+
+  /* 4. Track-change animation, like burst, live document title */
+  var baseTitle = document.title;
+  function syncTitle() {
+    var t = $('#np-title'), a = $('#np-artist'), ic = $('#np-play-icon');
+    var name = t ? t.textContent.trim() : '';
+    if (!name || name === 'Nothing playing') { document.title = baseTitle; return; }
+    document.title = (ic && ic.classList.contains('ri-pause-fill') ? '\u25B6 ' : '') + name + (a ? ' \u2014 ' + a.textContent.trim() : '');
+  }
+  var lastName = '';
+  var npTitle = $('#np-title');
+  if (npTitle) new MutationObserver(function () {
+    var n = npTitle.textContent;
+    if (n !== lastName) {
+      lastName = n;
+      if (!calm()) {
+        var info = $('.np-now .info'), art = $('#np-art');
+        [[info, 'xe-swap'], [art, 'xe-art']].forEach(function (p) { if (p[0]) { p[0].classList.remove(p[1]); void p[0].offsetWidth; p[0].classList.add(p[1]); } });
+      }
+      renderQueue();
     }
-  }
-  function parseClock(value) {
-    if (!value) return null;
-    var parts = String(value).trim().split(':').map(Number);
-    if (!parts.length || parts.some(function (n) { return !Number.isFinite(n); })) return null;
-    return parts.reduce(function (total, n) { return total * 60 + n; }, 0);
-  }
-  function formatTime(total) {
-    total = Math.max(0, Math.floor(Number(total) || 0));
-    var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), sec = total % 60;
-    return h ? h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0') : m + ':' + String(sec).padStart(2, '0');
-  }
-  function trackIdentity() {
-    var title = ($('#np-title') && $('#np-title').textContent.trim()) || '';
-    var artist = ($('#np-artist') && $('#np-artist').textContent.trim()) || '';
-    return title && title !== 'Nothing playing' ? title + '\u0000' + artist : '';
-  }
-  function playerSaysPlaying() {
-    var icon = $('#np-play-icon');
-    return !!(icon && icon.classList.contains('ri-pause-fill'));
-  }
-  function audioCandidates() {
-    var list = [];
-    if (bridge.audio && typeof bridge.audio.playbackRate === 'number') list.push(bridge.audio);
+    syncTitle();
+  }).observe(npTitle, { childList: true, characterData: true, subtree: true });
+  var pi = $('#np-play-icon'); if (pi) new MutationObserver(syncTitle).observe(pi, { attributes: true, attributeFilter: ['class'] });
+  var like = $('#np-like');
+  if (like) new MutationObserver(function () {
+    if (!like.classList.contains('liked') || calm()) return;
+    like.classList.remove('xe-pop'); void like.offsetWidth; like.classList.add('xe-pop');
+    var r = like.getBoundingClientRect();
+    for (var i = 0; i < 6; i++) {
+      var h = document.createElement('i'); h.className = 'ri-heart-fill xe-heart';
+      h.style.left = (r.left + r.width / 2) + 'px'; h.style.top = (r.top + 4) + 'px';
+      h.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px'); h.style.animationDelay = (i * 40) + 'ms';
+      document.body.appendChild(h); (function (el) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1100); })(h);
+    }
+  }).observe(like, { attributes: true, attributeFilter: ['class'] });
+
+  /* 5. Scroll: back-to-top + hero parallax (single rAF loop, passive) */
+  var top = document.createElement('button'); top.type = 'button'; top.className = 'xe-top'; top.setAttribute('aria-label', 'Back to top');
+  top.innerHTML = '<i class="ri-arrow-up-line" aria-hidden="true"></i>'; document.body.appendChild(top);
+  top.addEventListener('click', function () { main.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); });
+  var ticking = false;
+  if (main) main.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false; var y = main.scrollTop;
+      top.classList.toggle('show', y > 420);
+      if (calm()) return;
+      var art = $('.detail-hero .art');
+      if (art) art.style.transform = 'translateY(' + Math.min(60, y * .14) + 'px) scale(' + Math.max(.9, 1 - y * .0003) + ')';
+    });
+  }, { passive: true });
+
+  /* 6. Working shuffle (core ships the button without a handler) */
+  var shuffleOn = get('spotify_graphite_shuffle', '0') === '1';
+  var shuffleBtn = $$('.np-buttons .btn').filter(function (b) { return /shuffle/i.test(b.title || ''); })[0];
+  function paintShuffle() { if (shuffleBtn) { shuffleBtn.classList.toggle('on', shuffleOn); shuffleBtn.setAttribute('aria-pressed', shuffleOn ? 'true' : 'false'); } }
+  function setShuffle(v) { shuffleOn = !!v; set('spotify_graphite_shuffle', shuffleOn ? '1' : '0'); paintShuffle(); toast(shuffleOn ? 'Shuffle on' : 'Shuffle off'); }
+  function shuffledNext() {
     try {
-      Array.prototype.forEach.call(document.querySelectorAll('audio'), function (audio) {
-        if (list.indexOf(audio) < 0) list.push(audio);
-      });
-    } catch (_) {}
-    return list;
+      var q = player.queue; if (!q || !q.length) return false;
+      if (q.length === 1) return false;
+      var i; do { i = Math.floor(Math.random() * q.length); } while (i === player.queueIdx);
+      player.queueIdx = i; setTrack(q[i]); setPlaying(true); return true;
+    } catch (e) { return false; }
   }
-  function getActiveAudio() {
-    var all = audioCandidates();
-    for (var i = 0; i < all.length; i++) if (!all[i].paused && !all[i].ended) return all[i];
-    return all[0] || null;
-  }
-  function currentSpeed() {
-    var value = Number(safeGet('spotify_graphite_playback_rate', '1'));
-    return [0.75,0.9,1,1.1,1.25,1.5,1.75,2].indexOf(value) >= 0 ? value : 1;
-  }
-  function setPlaybackRate(value, silent) {
-    var rate = Number(value);
-    if ([0.75,0.9,1,1.1,1.25,1.5,1.75,2].indexOf(rate) < 0) return;
-    safeSet('spotify_graphite_playback_rate', String(rate));
-    audioCandidates().forEach(function (audio) {
-      try {
-        audio.preservesPitch = true;
-        audio.webkitPreservesPitch = true;
-        audio.mozPreservesPitch = true;
-        audio.playbackRate = rate;
-        audio.defaultPlaybackRate = rate;
-      } catch (_) {}
-    });
-    if (speedSelect) speedSelect.value = String(rate);
-    if (!silent) notify('Playback speed set to ' + rate + '×');
-  }
-
-  var speedSelect = null;
-  var fadeSelect = null;
-  var fadeButton = null;
-  var sessionTimeEl = null;
-  var sessionTracksEl = null;
-  var sessionStatus = null;
-  if (panel) {
-    var section = document.createElement('section');
-    section.className = 'x-tools-section x-ultimate-features';
-    section.innerHTML =
-      '<div class="x-tools-section-head"><div class="x-tools-section-title"><i class="ri-sliders-3-line"></i> Playback studio</div><span class="x-tools-caption">Fine-tune your session</span></div>' +
-      '<div class="x-ultimate-row"><label for="x-ultimate-speed">Playback speed</label><select id="x-ultimate-speed"><option value="0.75">0.75× · Slow</option><option value="0.9">0.90×</option><option value="1">1.00× · Normal</option><option value="1.1">1.10×</option><option value="1.25">1.25×</option><option value="1.5">1.50×</option><option value="1.75">1.75×</option><option value="2">2.00× · Fast</option></select></div>' +
-      '<div class="x-ultimate-row"><label for="x-ultimate-fade">Fade out and pause</label><select id="x-ultimate-fade"><option value="5">5 seconds</option><option value="10" selected>10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option></select><button type="button" id="x-ultimate-fade-start" class="primary">Start fade</button><button type="button" id="x-ultimate-fade-cancel" disabled>Cancel</button></div>' +
-      '<div class="x-ultimate-help">Playback speed is applied to the app audio element. Fade-out gradually lowers volume, then pauses.</div>' +
-      '<div class="x-tools-section-head" style="margin-top:15px"><div class="x-tools-section-title"><i class="ri-pulse-line"></i> Listening session</div><span class="x-tools-caption">This tab only</span></div>' +
-      '<div class="x-ultimate-stats"><div class="x-ultimate-stat"><strong id="x-ultimate-session-time">0:00</strong><span>Time listening</span></div><div class="x-ultimate-stat"><strong id="x-ultimate-session-tracks">0</strong><span>Tracks started</span></div></div>' +
-      '<div class="x-ultimate-session-actions"><button type="button" id="x-ultimate-session-reset">Reset session</button><button type="button" id="x-ultimate-session-copy">Copy summary</button></div>' +
-      '<div class="x-ultimate-status" id="x-ultimate-session-status" role="status" aria-live="polite">Session tracking starts when music plays.</div>';
-    var viz = $('.x-viz-controls', panel);
-    if (viz && viz.nextSibling) panel.insertBefore(section, viz.nextSibling); else panel.appendChild(section);
-    speedSelect = $('#x-ultimate-speed', section);
-    fadeSelect = $('#x-ultimate-fade', section);
-    fadeButton = $('#x-ultimate-fade-start', section);
-    sessionTimeEl = $('#x-ultimate-session-time', section);
-    sessionTracksEl = $('#x-ultimate-session-tracks', section);
-    sessionStatus = $('#x-ultimate-session-status', section);
-    var cancelFade = $('#x-ultimate-fade-cancel', section);
-    speedSelect.value = String(currentSpeed());
-    speedSelect.addEventListener('change', function () { setPlaybackRate(speedSelect.value, false); });
-    var shortcutList = $('.x-tools-shortcuts', panel);
-    if (shortcutList && !$('.x-ultimate-speed-shortcut', shortcutList)) {
-      var speedShortcut = document.createElement('div');
-      speedShortcut.className = 'x-tools-shortcut x-ultimate-speed-shortcut';
-      speedShortcut.innerHTML = '<span>Playback speed</span><kbd>[ / ]</kbd>';
-      shortcutList.appendChild(speedShortcut);
-    }
-    fadeButton.addEventListener('click', function () { startFade(Number(fadeSelect.value)); });
-    cancelFade.addEventListener('click', function () { cancelFadeOut(true); });
-    $('#x-ultimate-session-reset', section).addEventListener('click', function () {
-      sessionSeconds = 0; tracksStarted = 0; lastTrack = trackIdentity();
-      persistSession(); updateSessionUI(); notify('Listening session reset');
-    });
-    $('#x-ultimate-session-copy', section).addEventListener('click', function () {
-      var summary = 'Graphite Studio listening session\nListening time: ' + formatTime(sessionSeconds) + '\nTracks started: ' + tracksStarted;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(summary).then(function () { notify('Session summary copied'); }).catch(function () { notify(summary.replace(/\n/g, ' · ')); });
-      } else notify(summary.replace(/\n/g, ' · '));
-    });
-    function syncFadeUI(active) {
-      fadeButton.textContent = active ? 'Fading…' : 'Start fade';
-      fadeButton.disabled = !!active;
-      cancelFade.disabled = !active;
-    }
-  }
-  function getVolumeBarPercent() {
-    var fill = $('#np-vol-fill');
-    if (fill && fill.style.width) {
-      var number = parseFloat(fill.style.width);
-      if (Number.isFinite(number)) return Math.max(0, Math.min(100, number));
-    }
-    return 70;
-  }
-  function setVolumeBarPercent(percent) {
-    var bar = $('#np-volbar');
-    if (!bar) return false;
-    var rect = bar.getBoundingClientRect();
-    if (!rect.width) return false;
-    var x = rect.left + rect.width * Math.max(0, Math.min(100, percent)) / 100;
-    bar.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: x, clientY: rect.top + rect.height / 2 }));
-    return true;
-  }
-  function cancelFadeOut(showMessage) {
-    if (fadeTimer) clearInterval(fadeTimer);
-    fadeTimer = 0;
-    if (fadeState) {
-      if (fadeState.audio) { try { fadeState.audio.volume = fadeState.originalVolume; } catch (_) {} }
-      else if (fadeState.uiVolume != null) setVolumeBarPercent(fadeState.uiVolume);
-    }
-    fadeState = null;
-    if (fadeButton) {
-      fadeButton.textContent = 'Start fade'; fadeButton.disabled = false;
-      var cancel = $('#x-ultimate-fade-cancel'); if (cancel) cancel.disabled = true;
-    }
-    if (showMessage) notify('Fade-out cancelled; volume restored');
-  }
-  function startFade(seconds) {
-    cancelFadeOut(false);
-    if (![5,10,15,30].includes(seconds)) return;
-    var audio = getActiveAudio();
-    if (audio && (audio.paused || audio.ended)) audio = null;
-    var uiVolume = getVolumeBarPercent();
-    var original = audio ? audio.volume : uiVolume / 100;
-    if (!audio && !$('#np-volbar')) { notify('Volume control is not available'); return; }
-    fadeState = { audio: audio, originalVolume: original, uiVolume: audio ? null : uiVolume, track: trackIdentity(), started: performance.now(), duration: seconds * 1000 };
-    if (fadeButton) {
-      fadeButton.textContent = 'Fading…'; fadeButton.disabled = true;
-      var cancel = $('#x-ultimate-fade-cancel'); if (cancel) cancel.disabled = false;
-    }
-    fadeTimer = setInterval(function () {
-      if (!fadeState) return;
-      if (fadeState.track && trackIdentity() && fadeState.track !== trackIdentity()) {
-        cancelFadeOut(false); notify('Fade cancelled because the track changed'); return;
-      }
-      var progress = Math.min(1, (performance.now() - fadeState.started) / fadeState.duration);
-      var volume = fadeState.originalVolume * (1 - progress);
-      if (fadeState.audio) {
-        try { fadeState.audio.volume = Math.max(0, Math.min(1, volume)); } catch (_) {}
-      } else {
-        setVolumeBarPercent(volume * 100);
-      }
-      if (progress >= 1) {
-        var finished = fadeState;
-        clearInterval(fadeTimer); fadeTimer = 0; fadeState = null;
-        if (finished.audio) {
-          try { finished.audio.pause(); } catch (_) {}
-          setTimeout(function () { try { finished.audio.volume = finished.originalVolume; } catch (_) {} }, 150);
-        } else {
-          var icon = $('#np-play-icon');
-          if (icon && icon.classList.contains('ri-pause-fill')) {
-            var play = $('#np-play'); if (play) play.click();
-          }
-          setTimeout(function () { setVolumeBarPercent(finished.uiVolume); }, 180);
-        }
-        if (fadeButton) { fadeButton.textContent = 'Start fade'; fadeButton.disabled = false; }
-        var cancel = $('#x-ultimate-fade-cancel'); if (cancel) cancel.disabled = true;
-        notify('Fade complete — playback paused');
-      }
-    }, 50);
-    notify('Fading out over ' + seconds + ' seconds');
-  }
-
-  // Theme quick presets sit beside the custom accent picker and always use the existing settings handler.
-  var accentCard = $('.stg-card-accent');
-  if (accentCard && !$('.x-ultimate-presets', accentCard)) {
-    var presets = [
-      { name: 'Graphite', color: '#8b8f99' },
-      { name: 'Silver', color: '#c4c8d0' },
-      { name: 'Slate', color: '#626873' },
-      { name: 'Emerald', color: '#22dc6e' },
-      { name: 'Ice', color: '#38bdf8' },
-      { name: 'Violet', color: '#a78bfa' },
-      { name: 'Amber', color: '#fbbf24' },
-      { name: 'Mint', color: '#5eead4' }
-    ];
-    var presetWrap = document.createElement('div');
-    presetWrap.className = 'x-ultimate-presets';
-    presetWrap.setAttribute('aria-label', 'Quick accent presets');
-    presets.forEach(function (preset) {
-      var button = document.createElement('button');
-      button.type = 'button'; button.className = 'x-ultimate-preset';
-      button.innerHTML = '<i aria-hidden="true" style="background:' + preset.color + '"></i><span>' + preset.name + '</span>';
-      button.addEventListener('click', function () {
-        var input = $('.stg-overlay [data-color-input="accent"]');
-        if (!input) return;
-        input.value = preset.color;
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-        notify(preset.name + ' accent applied');
-      });
-      presetWrap.appendChild(button);
-    });
-    accentCard.appendChild(presetWrap);
-  }
-
-  // Export/import only whitelisted UI preferences; never evaluate imported content.
-  var settingsBody = $('.stg-body');
-  if (settingsBody && !$('#x-ultimate-backup')) {
-    var backup = document.createElement('section');
-    backup.className = 'stg-card'; backup.id = 'x-ultimate-backup';
-    backup.innerHTML = '<div class="stg-card-head"><div class="stg-card-title"><i class="ri-shield-check-line"></i> Preferences backup</div><span class="stg-card-hint">Portable settings</span></div>' +
-      '<p class="stg-card-description">Export your appearance and studio controls, or restore them on another browser.</p>' +
-      '<div class="x-ultimate-export"><button type="button" class="primary" id="x-ultimate-export">Export settings</button><button type="button" id="x-ultimate-import-trigger">Import settings</button></div>' +
-      '<input class="x-ultimate-import" id="x-ultimate-import-file" type="file" accept="application/json,.json">' +
-      '<span class="x-ultimate-status" id="x-ultimate-backup-status" role="status" aria-live="polite">Only Graphite Studio preferences are included.</span>';
-    settingsBody.appendChild(backup);
-    var allowedKeys = [
-      'spotify_text_color','spotify_accent','spotify_font','spotify_graphite_focus','spotify_graphite_compact',
-      'spotify_graphite_reduce_motion','spotify_graphite_ambient','spotify_graphite_viz_mode',
-      'spotify_graphite_viz_sensitivity','spotify_graphite_viz_beat','spotify_graphite_viz_enabled',
-      'spotify_graphite_viz_profile','spotify_graphite_viz_beat_sensitivity','spotify_graphite_viz_peak',
-      'spotify_graphite_surface','spotify_graphite_playback_rate'
-    ];
-    function readPrefs() {
-      var prefs = {};
-      allowedKeys.forEach(function (key) { var value = safeGet(key, null); if (value !== null) prefs[key] = value; });
-      return { app: 'Graphite Studio', schema: 1, exportedAt: new Date().toISOString(), preferences: prefs };
-    }
-    $('#x-ultimate-export', backup).addEventListener('click', function () {
-      try {
-        var blob = new Blob([JSON.stringify(readPrefs(), null, 2)], { type: 'application/json' });
-        var url = URL.createObjectURL(blob);
-        var link = document.createElement('a'); link.href = url; link.download = 'graphite-studio-settings.json';
-        document.body.appendChild(link); link.click(); link.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        $('#x-ultimate-backup-status', backup).textContent = 'Settings backup exported.';
-      } catch (_) { $('#x-ultimate-backup-status', backup).textContent = 'Could not export settings in this browser.'; }
-    });
-    var fileInput = $('#x-ultimate-import-file', backup);
-    $('#x-ultimate-import-trigger', backup).addEventListener('click', function () { fileInput.click(); });
-    fileInput.addEventListener('change', function () {
-      var file = fileInput.files && fileInput.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function () {
-        try {
-          var payload = JSON.parse(String(reader.result || ''));
-          if (!payload || payload.schema !== 1 || !payload.preferences || typeof payload.preferences !== 'object') throw new Error('format');
-          var prefs = payload.preferences;
-          allowedKeys.forEach(function (key) {
-            if (Object.prototype.hasOwnProperty.call(prefs, key) && typeof prefs[key] === 'string' && prefs[key].length <= 120) safeSet(key, prefs[key]);
-          });
-          var accent = safeGet('spotify_accent', '#8b8f99');
-          var textColor = safeGet('spotify_text_color', '#f3f4f6');
-          if (/^#[0-9a-f]{6}$/i.test(accent)) {
-            var accentInput = $('.stg-overlay [data-color-input="accent"]');
-            if (accentInput) { accentInput.value = accent; accentInput.dispatchEvent(new Event('input', { bubbles: true })); }
-          }
-          if (/^#[0-9a-f]{6}$/i.test(textColor)) {
-            var textInput = $('.stg-overlay [data-color-input="text"]');
-            if (textInput) { textInput.value = textColor; textInput.dispatchEvent(new Event('input', { bubbles: true })); }
-          }
-          var font = safeGet('spotify_font', 'modern');
-          var fontButton = $('.stg-overlay [data-font="' + font + '"]'); if (fontButton) fontButton.click();
-          document.body.classList.toggle('x-focus-mode', safeGet('spotify_graphite_focus', '0') === '1');
-          document.body.classList.toggle('x-compact-mode', safeGet('spotify_graphite_compact', '0') === '1');
-          document.body.classList.toggle('x-reduce-motion', safeGet('spotify_graphite_reduce_motion', '0') === '1');
-          document.body.classList.toggle('x-oled-mode', safeGet('spotify_graphite_surface', 'graphite') === 'oled');
-          window.dispatchEvent(new CustomEvent('graphite-viz-settings', { detail: {
-            mode: safeGet('spotify_graphite_viz_mode', 'bars'),
-            profile: safeGet('spotify_graphite_viz_profile', 'balanced'),
-            sensitivity: Number(safeGet('spotify_graphite_viz_sensitivity', '1')),
-            beatSensitivity: Number(safeGet('spotify_graphite_viz_beat_sensitivity', '100')),
-            beatPulse: safeGet('spotify_graphite_viz_beat', '1') !== '0',
-            peakHold: safeGet('spotify_graphite_viz_peak', '1') !== '0',
-            enabled: safeGet('spotify_graphite_viz_enabled', '1') !== '0'
-          }}));
-          setPlaybackRate(safeGet('spotify_graphite_playback_rate', '1'), true);
-          $('#x-ultimate-backup-status', backup).textContent = 'Settings restored successfully.';
-          notify('Graphite Studio preferences imported');
-        } catch (_) {
-          $('#x-ultimate-backup-status', backup).textContent = 'That file is not a valid Graphite Studio settings backup.';
-        }
-        fileInput.value = '';
-      };
-      reader.onerror = function () { $('#x-ultimate-backup-status', backup).textContent = 'Could not read that file.'; fileInput.value = ''; };
-      reader.readAsText(file);
-    });
-  }
-
-  // Session state is tab-local. Only count active listening time and distinct tracks started.
+  if (shuffleBtn) shuffleBtn.addEventListener('click', function () { setShuffle(!shuffleOn); });
+  paintShuffle();
+  var ctrls = $('.np-buttons');
+  if (ctrls) ctrls.addEventListener('click', function (e) {
+    if (shuffleOn && e.target.closest && e.target.closest('#np-next') && shuffledNext()) e.stopImmediatePropagation();
+  }, true);
   try {
-    var savedSession = JSON.parse(sessionStorage.getItem('graphite_session_v1') || '{}');
-    sessionSeconds = Math.max(0, Math.min(604800, Number(savedSession.seconds) || 0));
-    tracksStarted = Math.max(0, Math.min(10000, Number(savedSession.tracks) || 0));
-    lastTrack = typeof savedSession.lastTrack === 'string' ? savedSession.lastTrack : '';
-  } catch (_) {}
-  function persistSession() {
-    try { sessionStorage.setItem('graphite_session_v1', JSON.stringify({ seconds: sessionSeconds, tracks: tracksStarted, lastTrack: lastTrack })); } catch (_) {}
-  }
-  function updateSessionUI() {
-    if (sessionTimeEl) sessionTimeEl.textContent = formatTime(sessionSeconds);
-    if (sessionTracksEl) sessionTracksEl.textContent = String(tracksStarted);
-    if (sessionStatus) sessionStatus.textContent = playerSaysPlaying() ? 'Listening session active.' : 'Paused — session time is saved in this tab.';
-  }
-  function sessionPulse() {
-    var identity = trackIdentity();
-    var playing = playerSaysPlaying() || audioCandidates().some(function (audio) { return !audio.paused && !audio.ended; });
-    if (playing) {
-      if (identity && identity !== lastTrack) { tracksStarted++; lastTrack = identity; }
-      sessionSeconds++;
-      document.body.classList.add('x-ultimate-playing');
-    } else {
-      document.body.classList.remove('x-ultimate-playing');
-    }
-    persistSession(); updateSessionUI();
-  }
+    var coreNext = window.next;
+    if (typeof coreNext === 'function') window.next = function () { if (!(shuffleOn && shuffledNext())) coreNext(); };
+  } catch (e) {}
 
-  document.addEventListener('keydown', function (event) {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    var target = event.target;
-    var tag = target && target.tagName ? target.tagName.toLowerCase() : '';
-    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable)) return;
-    if (panel && panel.classList.contains('is-open') && tag === 'button') return;
-    if (event.key !== '[' && event.key !== ']') return;
-    var rates = [0.75,0.9,1,1.1,1.25,1.5,1.75,2];
-    var at = rates.indexOf(currentSpeed());
-    var next = Math.max(0, Math.min(rates.length - 1, at + (event.key === ']' ? 1 : -1)));
-    if (next !== at) { event.preventDefault(); setPlaybackRate(rates[next], false); }
+  /* 7. Queue drawer (the core Queue button had no panel) */
+  var qEl = document.createElement('aside'); qEl.className = 'xe-queue'; qEl.setAttribute('aria-label', 'Play queue'); qEl.setAttribute('aria-hidden', 'true');
+  qEl.innerHTML = '<div class="xe-q-head"><div><h3>Queue</h3><small id="xe-q-sub"></small></div><button type="button" class="xe-q-x" aria-label="Close queue"><i class="ri-close-line"></i></button></div><div class="xe-q-list" id="xe-q-list"></div>';
+  document.body.appendChild(qEl);
+  var qList = $('#xe-q-list', qEl), qSub = $('#xe-q-sub', qEl);
+  function esc(s) { return typeof escapeHTML === 'function' ? escapeHTML(s) : String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function renderQueue() {
+    if (!qEl.classList.contains('open')) return;
+    var q = (typeof player !== 'undefined' && player.queue) || [], cur = player.queueIdx;
+    qSub.textContent = q.length ? q.length + (q.length === 1 ? ' track' : ' tracks') + (shuffleOn ? ' \u00B7 shuffle' : '') : '';
+    if (!q.length) { qList.innerHTML = '<div class="xe-q-empty">Nothing queued yet.<br>Play a song or playlist to fill the queue.</div>'; return; }
+    qList.innerHTML = '';
+    q.forEach(function (t, i) {
+      var row = document.createElement('div'); row.className = 'xe-q-row' + (i === cur ? ' cur' : ''); row.setAttribute('role', 'button'); row.tabIndex = 0;
+      var th = document.createElement('div'); th.className = 'th';
+      if (t.cover) th.style.backgroundImage = 'url("' + String(t.cover).replace(/"/g, '%22') + '")';
+      else { try { th.style.background = gradient(t.artist || t.name || 'x'); } catch (e) {} }
+      var tx = document.createElement('div'); tx.className = 'tx';
+      tx.innerHTML = '<div class="nm">' + esc(t.name || '') + '</div><div class="ar">' + esc(t.artist || '') + '</div>';
+      var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.setAttribute('aria-label', 'Remove from queue'); rm.innerHTML = '<i class="ri-close-line"></i>';
+      rm.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        if (i === player.queueIdx || player.queue.length < 2) { toast('Can\u2019t remove the current track'); return; }
+        player.queue.splice(i, 1); if (i < player.queueIdx) player.queueIdx--; renderQueue();
+      });
+      function go() { player.queueIdx = i; setTrack(player.queue[i]); setPlaying(true); renderQueue(); }
+      row.addEventListener('click', go);
+      row.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); go(); } });
+      row.appendChild(th); row.appendChild(tx); row.appendChild(rm); qList.appendChild(row);
+    });
+    var c = $('.xe-q-row.cur', qList); if (c) c.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
+  }
+  function setQueue(open) {
+    qEl.classList.toggle('open', open); qEl.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (open) renderQueue();
+  }
+  $('.xe-q-x', qEl).addEventListener('click', function () { setQueue(false); });
+  var qBtn = $$('#player .icon-btn').filter(function (b) { return /queue/i.test(b.title || ''); })[0];
+  if (qBtn) qBtn.addEventListener('click', function (e) { e.stopPropagation(); setQueue(!qEl.classList.contains('open')); });
+  document.addEventListener('pointerdown', function (e) {
+    if (qEl.classList.contains('open') && !qEl.contains(e.target) && !(qBtn && qBtn.contains(e.target))) setQueue(false);
   });
 
-  setPlaybackRate(currentSpeed(), true);
-  sessionPulse();
-  var speedSyncId = setInterval(function () {
-    if (disposed) return;
-    var rate = currentSpeed();
-    audioCandidates().forEach(function (audio) {
-      try { if (Math.abs(audio.playbackRate - rate) > .001) audio.playbackRate = rate; } catch (_) {}
+  /* 8. Command palette (Ctrl+Shift+P) */
+  var pal = document.createElement('div'); pal.className = 'xe-pal'; pal.setAttribute('aria-hidden', 'true');
+  pal.innerHTML = '<div class="xe-pal-box" role="dialog" aria-modal="true" aria-label="Command palette"><input class="xe-pal-in" placeholder="Type a command or playlist\u2026" autocomplete="off" spellcheck="false"><div class="xe-pal-list" role="listbox"></div><div class="xe-pal-foot">\u2191\u2193 navigate \u00B7 Enter run \u00B7 Esc close</div></div>';
+  document.body.appendChild(pal);
+  var pIn = $('.xe-pal-in', pal), pList = $('.xe-pal-list', pal), pItems = [], pSel = 0;
+  function nav(v) { try { setView(v); } catch (e) {} }
+  function cmds() {
+    var c = [
+      { i: 'ri-home-5-line', t: 'Go to Home', k: 'Nav', f: function () { nav('home'); } },
+      { i: 'ri-search-line', t: 'Go to Search', k: 'Nav', f: function () { nav('search'); var s = $('#search-input'); if (s) setTimeout(function () { s.focus(); }, 60); } },
+      { i: 'ri-stack-line', t: 'Open Your Library', k: 'Nav', f: function () { nav('library'); } },
+      { i: 'ri-play-circle-line', t: 'Play / Pause', k: 'Space', f: function () { var b = $('#np-play'); if (b) b.click(); } },
+      { i: 'ri-skip-forward-line', t: 'Next track', k: 'N', f: function () { var b = $('#np-next'); if (b) b.click(); } },
+      { i: 'ri-skip-back-line', t: 'Previous track', k: 'P', f: function () { var b = $('#np-prev'); if (b) b.click(); } },
+      { i: 'ri-shuffle-line', t: (shuffleOn ? 'Turn shuffle off' : 'Turn shuffle on'), k: 'S', f: function () { setShuffle(!shuffleOn); } },
+      { i: 'ri-list-check-2', t: 'Toggle queue', k: 'Q', f: function () { setQueue(!qEl.classList.contains('open')); } },
+      { i: 'ri-quote-text', t: 'Toggle lyrics', k: '', f: function () { var b = $('#np-lyrics-btn'); if (b) b.click(); } },
+      { i: 'ri-fullscreen-line', t: 'Open theater view', k: 'T', f: function () { var b = $('#x-theater-open'); if (b) b.click(); } },
+      { i: 'ri-equalizer-3-line', t: 'Open studio tools', k: '?', f: function () { var b = $('.x-tools-trigger'); if (b) b.click(); } },
+      { i: 'ri-settings-3-line', t: 'Open appearance settings', k: '', f: function () { var b = $('.stg-btn'); if (b) b.click(); } },
+      { i: 'ri-add-line', t: 'Create playlist', k: '', f: function () { var b = $('.lib-head .add'); if (b) b.click(); } }
+    ];
+    try { (PLAYLISTS || []).forEach(function (p) { c.push({ i: 'ri-play-list-2-line', t: 'Open playlist: ' + p.name, k: 'Playlist', f: function () { openPlaylist(p.id); } }); }); } catch (e) {}
+    return c;
+  }
+  function paintPal() {
+    var q = pIn.value.trim().toLowerCase();
+    pItems = cmds().filter(function (c) { return !q || c.t.toLowerCase().indexOf(q) >= 0; });
+    pSel = Math.min(pSel, Math.max(0, pItems.length - 1));
+    pList.innerHTML = '';
+    if (!pItems.length) { pList.innerHTML = '<div class="xe-q-empty">No matching commands</div>'; return; }
+    pItems.forEach(function (c, i) {
+      var el = document.createElement('div'); el.className = 'xe-pal-it' + (i === pSel ? ' sel' : ''); el.setAttribute('role', 'option');
+      el.innerHTML = '<i class="' + c.i + '"></i><span>' + esc(c.t) + '</span><span>' + esc(c.k) + '</span>';
+      el.addEventListener('click', function () { run(i); });
+      el.addEventListener('mousemove', function () { if (pSel !== i) { pSel = i; paintPal(); } });
+      pList.appendChild(el);
     });
-  }, 1500);
-  sessionTick = setInterval(sessionPulse, 1000);
-  window.addEventListener('pagehide', function () {
-    disposed = true;
-    clearInterval(speedSyncId); clearInterval(sessionTick);
-    if (fadeTimer) clearInterval(fadeTimer);
-  }, { once: true });
+    var s = $('.sel', pList); if (s) s.scrollIntoView({ block: 'nearest' });
+  }
+  function openPal() { pal.classList.add('open'); pal.setAttribute('aria-hidden', 'false'); pIn.value = ''; pSel = 0; paintPal(); setTimeout(function () { pIn.focus(); }, 30); }
+  function closePal() { pal.classList.remove('open'); pal.setAttribute('aria-hidden', 'true'); }
+  function run(i) { var c = pItems[i]; closePal(); if (c) { try { c.f(); } catch (e) {} } }
+  pIn.addEventListener('input', function () { pSel = 0; paintPal(); });
+  pIn.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); pSel = Math.min(pItems.length - 1, pSel + 1); paintPal(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); pSel = Math.max(0, pSel - 1); paintPal(); }
+    else if (e.key === 'Enter') { e.preventDefault(); run(pSel); }
+  });
+  pal.addEventListener('pointerdown', function (e) { if (e.target === pal) closePal(); });
+
+  /* 9. Keyboard additions: S shuffle, Q queue, Ctrl+Shift+P palette, Esc closes panels */
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'p') { e.preventDefault(); pal.classList.contains('open') ? closePal() : openPal(); return; }
+    if (e.key === 'Escape') {
+      if (pal.classList.contains('open')) { e.preventDefault(); closePal(); return; }
+      if (qEl.classList.contains('open')) { e.preventDefault(); setQueue(false); return; }
+    }
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || typing(e)) return;
+    var g = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+    if (g === 'button' || pal.classList.contains('open') || $('.stg-overlay.is-open') || $('.x-theater-overlay.is-open')) return;
+    var k = e.key.toLowerCase();
+    if (k === 's') { e.preventDefault(); setShuffle(!shuffleOn); }
+    else if (k === 'q') { e.preventDefault(); setQueue(!qEl.classList.contains('open')); }
+  });
+
+  syncTitle();
 })();
 </script>
 </body>
