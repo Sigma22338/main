@@ -4548,7 +4548,9 @@ body.x-reduce-motion .x-luxe-reveal{animation:none!important}
       'spotify_graphite_viz_sensitivity','spotify_graphite_viz_beat','spotify_graphite_viz_enabled',
       'spotify_graphite_viz_profile','spotify_graphite_viz_beat_sensitivity','spotify_graphite_viz_peak',
       'spotify_graphite_surface','spotify_graphite_playback_rate','spotify_graphite_shuffle',
-      'graphite_cursor_spotlight_enabled','graphite_cursor_glow_intensity','graphite_card_tilt_enabled'
+      'graphite_cursor_spotlight_enabled','graphite_cursor_glow_intensity','graphite_card_tilt_enabled',
+      'keys_home_dashboard_v1','keys_home_quick_v1','keys_home_stats_v1','keys_home_activity_v1',
+      'keys_home_focus_widget_v1','keys_home_density_v1','keys_home_ambient_v1','keys_home_motion_v1'
     ];
     function readPrefs() {
       var prefs = {};
@@ -4580,7 +4582,10 @@ body.x-reduce-motion .x-luxe-reveal{animation:none!important}
             if (typeof value !== 'string' || value.length > 120) return false;
             if (key === 'spotify_accent' || key === 'spotify_text_color') return /^#[0-9a-f]{6}$/i.test(value);
             if (key === 'spotify_font') return ['modern','classic','mono'].indexOf(value) >= 0;
-            if (['spotify_graphite_focus','spotify_graphite_compact','spotify_graphite_reduce_motion','spotify_graphite_ambient','spotify_graphite_viz_beat','spotify_graphite_viz_enabled','spotify_graphite_viz_peak','spotify_graphite_shuffle','graphite_cursor_spotlight_enabled','graphite_card_tilt_enabled'].indexOf(key) >= 0) return value === '0' || value === '1';
+            if (['spotify_graphite_focus','spotify_graphite_compact','spotify_graphite_reduce_motion','spotify_graphite_ambient','spotify_graphite_viz_beat','spotify_graphite_viz_enabled','spotify_graphite_viz_peak','spotify_graphite_shuffle','graphite_cursor_spotlight_enabled','graphite_card_tilt_enabled','keys_home_dashboard_v1','keys_home_quick_v1','keys_home_stats_v1','keys_home_activity_v1','keys_home_focus_widget_v1'].indexOf(key) >= 0) return value === '0' || value === '1';
+            if (key === 'keys_home_density_v1') return ['studio','compact','minimal'].indexOf(value) >= 0;
+            if (key === 'keys_home_ambient_v1') return ['off','subtle','cinematic'].indexOf(value) >= 0;
+            if (key === 'keys_home_motion_v1') return ['subtle','balanced','expressive'].indexOf(value) >= 0;
             if (key === 'spotify_graphite_viz_mode' || key === 'xv_mode') return ['bars','mirror','wave','dots','radial','particles'].indexOf(value) >= 0;
             if (key === 'spotify_graphite_viz_profile') return ['balanced','bass','vocal','treble'].indexOf(value) >= 0;
             if (key === 'spotify_graphite_surface') return value === 'graphite' || value === 'oled';
@@ -4629,6 +4634,7 @@ body.x-reduce-motion .x-luxe-reveal{animation:none!important}
             enabled: safeGet('spotify_graphite_viz_enabled', '1') !== '0'
           }}));
           setPlaybackRate(safeGet('spotify_graphite_playback_rate', '1'), true);
+          if (window.__keysHomeStudio && typeof window.__keysHomeStudio.applyPreferences === 'function') window.__keysHomeStudio.applyPreferences();
           $('#x-ultimate-backup-status', backup).textContent = 'Settings restored successfully.';
           notify('Graphite Studio preferences imported');
         } catch (_) {
@@ -6772,6 +6778,587 @@ body.x-reduce-motion .pcard,body.x-reduce-motion .quick-tile,body.x-reduce-motio
 @media(prefers-reduced-motion:reduce){.gxl-reveal{opacity:1!important;transform:none!important;transition:none!important}}
 body.x-reduce-motion .gxl-reveal{opacity:1!important;transform:none!important;transition:none!important}
 </style>
+
+
+<style id="keys-home-studio-style">
+/* THE CHASING KEYS — Home Studio dashboard + preferences. Additive layer only. */
+:root{
+  --keys-home-gap:14px;
+  --keys-home-radius:22px;
+  --keys-home-motion: .34s;
+  --keys-ambient-strength:.12;
+}
+.keys-home-dash{position:relative;display:grid;gap:var(--keys-home-gap);margin:4px 0 34px;isolation:isolate;animation:keysHomeEnter .6s cubic-bezier(.18,1,.32,1) both}
+.keys-home-dash[hidden]{display:none!important}
+@keyframes keysHomeEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.keys-home-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:18px;min-height:208px;padding:22px;overflow:hidden;border:1px solid rgba(225,231,242,.12);border-radius:var(--keys-home-radius);background:linear-gradient(130deg,rgba(35,39,49,.92),rgba(17,20,27,.94) 58%,rgba(13,15,20,.97));box-shadow:0 22px 62px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07)}
+.keys-home-hero::before,.keys-home-hero::after{content:"";position:absolute;pointer-events:none;border-radius:50%;z-index:-1}
+.keys-home-hero::before{width:430px;height:280px;right:-140px;top:-130px;background:radial-gradient(circle,rgba(var(--accent-rgb),var(--keys-ambient-strength)),transparent 70%);filter:blur(18px);animation:keysAmbientFloat 13s ease-in-out infinite alternate}
+.keys-home-hero::after{width:260px;height:220px;left:24%;bottom:-170px;background:radial-gradient(circle,rgba(177,188,208,calc(var(--keys-ambient-strength)*.42)),transparent 72%);filter:blur(16px);animation:keysAmbientFloat 18s ease-in-out infinite alternate-reverse}
+@keyframes keysAmbientFloat{from{transform:translate3d(-8px,0,0) scale(.96)}to{transform:translate3d(18px,16px,0) scale(1.08)}}
+.keys-home-copy{position:relative;z-index:1;align-self:center;min-width:0}
+.keys-home-eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent);font:800 9px/1.3 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase}
+.keys-home-eyebrow::before{content:"";width:18px;height:1px;background:var(--accent);box-shadow:0 0 12px rgba(var(--accent-rgb),.65)}
+.keys-home-title{margin:11px 0 7px;color:var(--text);font:800 clamp(24px,3vw,37px)/1.04 var(--display);letter-spacing:-.05em;text-wrap:balance}
+.keys-home-subtitle{max-width:460px;margin:0;color:var(--text-dim);font-size:12px;line-height:1.65}
+.keys-home-hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.keys-home-btn{min-height:37px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(225,231,242,.13);border-radius:11px;background:rgba(255,255,255,.045);color:var(--text-dim);font-size:10px;font-weight:850;letter-spacing:.025em;transition:transform .22s cubic-bezier(.18,1,.32,1),background .2s,border-color .2s,color .2s,box-shadow .2s;cursor:pointer}
+.keys-home-btn:hover{transform:translateY(-2px);border-color:rgba(var(--accent-rgb),.36);background:rgba(var(--accent-rgb),.10);color:var(--text);box-shadow:0 9px 24px rgba(0,0,0,.2)}
+.keys-home-btn.primary{border-color:transparent;background:var(--accent-gradient,var(--accent));color:var(--on-accent);box-shadow:0 8px 24px rgba(var(--accent-rgb),.2)}
+.keys-home-btn.primary:hover{filter:brightness(1.07);box-shadow:0 11px 30px rgba(var(--accent-rgb),.3)}
+.keys-home-now{position:relative;z-index:1;align-self:stretch;min-width:0;display:flex;align-items:center;gap:13px;padding:13px;border:1px solid rgba(235,239,247,.1);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.keys-home-cover{position:relative;flex:0 0 94px;width:94px;height:94px;overflow:hidden;border-radius:13px;background:linear-gradient(145deg,#333a48,#171b24);box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08)}
+.keys-home-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.keys-home-cover img[hidden],.keys-home-cover-fallback[hidden]{display:none!important}
+.keys-home-cover-fallback{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.72);font-size:28px}
+.keys-home-now-meta{min-width:0;flex:1}
+.keys-home-now-label{display:flex;align-items:center;gap:6px;margin-bottom:7px;color:var(--text-faint);font:800 8px/1.2 'JetBrains Mono',monospace;letter-spacing:.13em;text-transform:uppercase}
+.keys-home-live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(var(--accent-rgb),.8)}
+.keys-home-now-title{display:-webkit-box;overflow:hidden;color:var(--text);font:800 15px/1.25 var(--display);letter-spacing:-.025em;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.keys-home-now-artist{margin-top:4px;color:var(--text-faint);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.keys-home-now-controls{display:flex;gap:6px;margin-top:10px}
+.keys-home-mini{width:29px;height:29px;display:grid;place-items:center;border:1px solid rgba(225,231,242,.12);border-radius:9px;background:rgba(255,255,255,.05);color:var(--text-dim);font-size:14px;cursor:pointer;transition:background .18s,color .18s,transform .18s}
+.keys-home-mini:hover{background:rgba(var(--accent-rgb),.15);color:var(--text);transform:translateY(-1px)}
+.keys-home-section{display:grid;gap:10px;min-width:0}
+.keys-home-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.keys-home-section-title{margin:0;color:var(--text);font:800 16px/1.1 var(--display);letter-spacing:-.035em}
+.keys-home-section-note{color:var(--text-faint);font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.keys-home-quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.keys-home-quick-btn{position:relative;min-width:0;min-height:69px;padding:10px 11px;display:flex;align-items:center;gap:10px;overflow:hidden;text-align:left;border:1px solid rgba(225,231,242,.09);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));color:var(--text-dim);cursor:pointer;transition:transform .22s cubic-bezier(.18,1,.32,1),border-color .2s,background .2s,box-shadow .2s}
+.keys-home-quick-btn:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.28);background:linear-gradient(145deg,rgba(var(--accent-rgb),.11),rgba(255,255,255,.025));box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.keys-home-quick-icon{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(var(--accent-rgb),.18);border-radius:11px;background:rgba(var(--accent-rgb),.09);color:var(--accent);font-size:16px}
+.keys-home-quick-copy{min-width:0}
+.keys-home-quick-copy strong{display:block;color:var(--text);font-size:10px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.keys-home-quick-copy small{display:block;margin-top:3px;color:var(--text-faint);font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.keys-home-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.keys-home-stat{position:relative;min-width:0;padding:13px 14px 12px;overflow:hidden;border:1px solid rgba(225,231,242,.085);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:transform .22s,border-color .22s,background .22s}
+.keys-home-stat:hover{transform:translateY(-2px);border-color:rgba(var(--accent-rgb),.22);background:linear-gradient(145deg,rgba(var(--accent-rgb),.07),rgba(255,255,255,.018))}
+.keys-home-stat-label{display:flex;align-items:center;gap:7px;color:var(--text-faint);font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.keys-home-stat-label i{color:var(--accent);font-size:14px}
+.keys-home-stat-value{display:block;margin-top:9px;color:var(--text);font:800 clamp(20px,2.4vw,27px)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.keys-home-stat-foot{display:block;margin-top:5px;color:var(--text-faint);font-size:8px;line-height:1.4}
+.keys-home-bottom{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:10px}
+.keys-home-activity,.keys-home-focus{min-width:0;padding:15px;border:1px solid rgba(225,231,242,.085);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+.keys-home-activity-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.keys-home-activity-title{color:var(--text);font:800 13px/1.2 var(--display);letter-spacing:-.02em}
+.keys-home-activity-sub{margin-top:4px;color:var(--text-faint);font-size:9px}
+.keys-home-week{height:67px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:7px;margin-top:12px}
+.keys-home-day{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0}
+.keys-home-day-bar{position:relative;width:min(100%,20px);height:100%;display:flex;align-items:flex-end;overflow:hidden;border-radius:6px;background:rgba(255,255,255,.045)}
+.keys-home-day-bar span{display:block;width:100%;min-height:4px;border-radius:6px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 45%,white),var(--accent));box-shadow:0 0 14px rgba(var(--accent-rgb),.18);transition:height .4s cubic-bezier(.18,1,.32,1)}
+.keys-home-day-label{color:var(--text-faint);font:700 8px 'JetBrains Mono',monospace}
+.keys-home-focus-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.keys-home-focus-title{display:flex;align-items:center;gap:7px;color:var(--text);font:800 13px var(--display)}
+.keys-home-focus-title i{color:var(--accent);font-size:15px}
+.keys-home-focus-badge{padding:4px 7px;border:1px solid rgba(var(--accent-rgb),.2);border-radius:7px;background:rgba(var(--accent-rgb),.07);color:var(--accent);font:800 8px 'JetBrains Mono',monospace}
+.keys-home-focus-time{margin:10px 0 8px;color:var(--text);font:800 29px/1 'JetBrains Mono',monospace;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.keys-home-focus-track{height:4px;overflow:hidden;border-radius:8px;background:rgba(255,255,255,.09)}
+.keys-home-focus-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 40%,white));box-shadow:0 0 12px rgba(var(--accent-rgb),.4);transition:width .4s linear}
+.keys-home-focus-actions{display:flex;gap:6px;margin-top:11px}
+.keys-home-focus-actions button{flex:1;min-height:29px;padding:0 8px;border:1px solid var(--line-strong);border-radius:8px;background:rgba(255,255,255,.04);color:var(--text-dim);font-size:9px;font-weight:850;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.keys-home-focus-actions button:hover{background:rgba(var(--accent-rgb),.12);border-color:rgba(var(--accent-rgb),.28);color:var(--text)}
+.keys-home-focus-actions button.primary{background:var(--accent-gradient,var(--accent));color:var(--on-accent);border-color:transparent}
+.keys-home-empty{color:var(--text-faint);font-size:10px;line-height:1.5}
+.keys-home-dashboard-off .keys-home-dash{display:none!important}
+body.keys-home-hide-quick .keys-home-quick-section,body.keys-home-hide-stats .keys-home-stats-section,
+body.keys-home-hide-activity .keys-home-activity,body.keys-home-hide-focus .keys-home-focus{display:none!important}
+body.keys-home-density-compact .keys-home-hero{min-height:168px;padding:16px}
+body.keys-home-density-compact .keys-home-quick-btn{min-height:55px;padding:7px}
+body.keys-home-density-compact .keys-home-stat{padding:10px}
+body.keys-home-density-minimal .keys-home-hero{grid-template-columns:1fr;min-height:unset}
+body.keys-home-density-minimal .keys-home-now{display:none}
+body.keys-home-density-minimal .keys-home-bottom{grid-template-columns:1fr}
+body.keys-home-ambient-off .keys-home-hero::before,body.keys-home-ambient-off .keys-home-hero::after{opacity:0!important;animation:none!important}
+body.keys-home-motion-subtle .keys-home-hero::before,body.keys-home-motion-subtle .keys-home-hero::after{animation-duration:28s!important}
+body.keys-home-motion-expressive .keys-home-hero::before,body.keys-home-motion-expressive .keys-home-hero::after{animation-duration:8s!important}
+.keys-home-settings{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.keys-home-settings .x-tools-section-head{margin-bottom:10px}
+.keys-home-setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.keys-home-setting-grid .x-tools-toggle{min-width:0}
+.keys-home-setting-select{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;color:var(--text-dim);font-size:10px;font-weight:750}
+.keys-home-setting-select select{min-width:0;max-width:58%;height:34px;padding:0 8px;border:1px solid var(--line-strong);border-radius:9px;background:#171a21;color:var(--text);font-size:10px}
+.keys-home-setting-actions{display:flex;gap:7px;margin-top:9px}
+.keys-home-setting-actions button{flex:1;min-height:32px;border:1px solid var(--line-strong);border-radius:9px;background:rgba(255,255,255,.035);color:var(--text-dim);font-size:9px;font-weight:850;cursor:pointer}
+.keys-home-setting-actions button:hover{border-color:rgba(var(--accent-rgb),.3);background:rgba(var(--accent-rgb),.08);color:var(--text)}
+body.keys-home-dashboard-off .keys-home-dash{display:none!important}
+@media(max-width:1050px){.keys-home-quick{grid-template-columns:repeat(3,minmax(0,1fr))}.keys-home-hero{grid-template-columns:minmax(0,1fr) minmax(230px,.9fr)}}
+@media(max-width:760px){.keys-home-hero{grid-template-columns:1fr;padding:17px}.keys-home-now{min-height:110px}.keys-home-bottom{grid-template-columns:1fr}.keys-home-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.keys-home-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.keys-home-title{font-size:27px}}
+@media(max-width:420px){.keys-home-cover{flex-basis:76px;width:76px;height:76px}.keys-home-quick-btn{min-height:58px;padding:7px}.keys-home-quick-icon{width:29px;height:29px;flex-basis:29px;font-size:14px}.keys-home-quick-copy strong{font-size:9px}.keys-home-setting-grid{grid-template-columns:1fr}}
+/* Explicit mobile grid override: earlier LUXE desktop column rules used !important. */
+@media(max-width:700px){
+  .app{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"main" "player"!important;grid-template-rows:minmax(0,1fr) var(--player-h)!important;gap:8px!important;padding:8px!important;width:100%!important;min-width:0!important}
+  aside.side{display:none!important}
+  main.main{grid-column:1/-1!important;grid-row:1!important;display:block!important;width:100%!important;min-width:0!important}
+  .player{grid-column:1/-1!important;grid-row:2!important;width:100%!important;min-width:0!important}
+  #content,.main-pad{min-width:0!important;width:100%!important}
+  .keys-home-hero{min-width:0!important}
+  .keys-home-now{min-width:0!important}
+}
+@media(prefers-reduced-motion:reduce){.keys-home-dash,.keys-home-hero::before,.keys-home-hero::after{animation:none!important}.keys-home-btn,.keys-home-quick-btn,.keys-home-stat,.keys-home-focus-track span{transition:none!important}}
+body.x-reduce-motion .keys-home-dash,body.x-reduce-motion .keys-home-hero::before,body.x-reduce-motion .keys-home-hero::after{animation:none!important}
+body.x-reduce-motion .keys-home-btn,body.x-reduce-motion .keys-home-quick-btn,body.x-reduce-motion .keys-home-stat{transition:none!important}
+</style>
+
+
+<script id="keys-home-studio-script">
+(function () {
+  'use strict';
+  if (window.__keysHomeStudioLoaded) return;
+  window.__keysHomeStudioLoaded = true;
+
+  var $ = function (selector, root) { return (root || document).querySelector(selector); };
+  var $$ = function (selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); };
+  var content = $('#content');
+  var body = document.body;
+  if (!content || !body) return;
+
+  var KEYS = {
+    dashboard: 'keys_home_dashboard_v1',
+    quick: 'keys_home_quick_v1',
+    stats: 'keys_home_stats_v1',
+    activity: 'keys_home_activity_v1',
+    focus: 'keys_home_focus_widget_v1',
+    density: 'keys_home_density_v1',
+    ambient: 'keys_home_ambient_v1',
+    motion: 'keys_home_motion_v1',
+    activityData: 'keys_home_activity_data_v1',
+    focusTimer: 'keys_home_focus_timer_v1'
+  };
+  var memoryPrefs = Object.create(null);
+  function get(key, fallback) { try { var v = localStorage.getItem(key); return v == null ? (Object.prototype.hasOwnProperty.call(memoryPrefs, key) ? memoryPrefs[key] : fallback) : v; } catch (_) { return Object.prototype.hasOwnProperty.call(memoryPrefs, key) ? memoryPrefs[key] : fallback; } }
+  function put(key, value) { memoryPrefs[key] = String(value); try { localStorage.setItem(key, String(value)); } catch (_) {} }
+  function parseJSON(value, fallback) { try { var x = JSON.parse(value); return x == null ? fallback : x; } catch (_) { return fallback; } }
+  function enabled(key, fallback) { return get(key, fallback ? '1' : '0') === '1'; }
+  function defaultHomeEnabled(name) { return name !== 'activity' && name !== 'focus'; }
+  function escText(value) { return String(value == null ? '' : value).slice(0, 180); }
+  function isHome() {
+    return !!($('.nav-item.active[data-view="home"]') && $('h1.page-h', content));
+  }
+  function notify(message) {
+    var toast = $('.x-toast') || $('.pl-toast');
+    if (toast) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(notify._timer);
+      notify._timer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+    }
+  }
+  function clickFirst(selectors) {
+    for (var i = 0; i < selectors.length; i++) {
+      var el = $(selectors[i]);
+      if (el && !el.disabled) { el.click(); return true; }
+    }
+    return false;
+  }
+  function searchView() {
+    clickFirst(['.nav-item[data-view="search"]']);
+    setTimeout(function () { var input = $('#search-input'); if (input) input.focus(); }, 80);
+  }
+  function copyText(value) {
+    var text = String(value || '');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { notify('Listening summary copied'); }).catch(function () { fallbackCopy(text); });
+    } else fallbackCopy(text);
+  }
+  function fallbackCopy(text) {
+    var input = document.createElement('textarea'); input.value = text; input.style.position = 'fixed'; input.style.opacity = '0';
+    document.body.appendChild(input); input.select();
+    try { document.execCommand('copy'); notify('Listening summary copied'); } catch (_) { notify('Copy is unavailable in this browser'); }
+    input.remove();
+  }
+
+  /* A small, genuine local listening history: no track audio or account data is uploaded. */
+  var activity = parseJSON(get(KEYS.activityData, '{}'), {});
+  if (!activity || typeof activity !== 'object' || Array.isArray(activity)) activity = {};
+  function dayKey(date) {
+    var y = date.getFullYear(), m = String(date.getMonth() + 1).padStart(2, '0'), d = String(date.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + d;
+  }
+  function todayRecord() {
+    var key = dayKey(new Date());
+    if (!activity[key] || typeof activity[key] !== 'object') activity[key] = { tracks: 0, seconds: 0 };
+    return activity[key];
+  }
+  function trimActivity() {
+    var keep = new Date(); keep.setDate(keep.getDate() - 13); var min = dayKey(keep);
+    Object.keys(activity).forEach(function (k) { if (k < min) delete activity[k]; });
+  }
+  function saveActivity() { trimActivity(); put(KEYS.activityData, JSON.stringify(activity)); }
+  var sessionTracks = 0, sessionSeconds = 0, lastTrackTitle = $('#np-title') ? $('#np-title').textContent.trim() : '', lastSavedSecond = 0;
+  function currentTrackTitle() { var el = $('#np-title'); return el ? el.textContent.trim() : ''; }
+  function currentTrackArtist() { var el = $('#np-artist'); return el ? el.textContent.trim() : ''; }
+  function trackStarted() {
+    var title = currentTrackTitle();
+    if (!title || title === 'Nothing playing' || title === lastTrackTitle) return;
+    lastTrackTitle = title;
+    sessionTracks++;
+    todayRecord().tracks++;
+    saveActivity();
+    updateDashboard();
+  }
+  var titleNode = $('#np-title');
+  if (titleNode && window.MutationObserver) new MutationObserver(trackStarted).observe(titleNode, { childList: true, characterData: true, subtree: true });
+  function isPlaying() {
+    var icon = $('#np-play-icon');
+    return !!(icon && icon.classList.contains('ri-pause-fill')) || body.classList.contains('x-studio-playing');
+  }
+  function clock(total) {
+    total = Math.max(0, Math.floor(Number(total) || 0));
+    var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+    return h ? h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') : m + ':' + String(s).padStart(2, '0');
+  }
+
+  /* Focus timer persists across refreshes. It only tracks time; it never pauses music. */
+  var focusState = parseJSON(get(KEYS.focusTimer, '{}'), {});
+  if (!focusState || typeof focusState !== 'object') focusState = {};
+  if (!focusState.status) focusState = { status: 'idle', duration: 1500, remaining: 1500 };
+  if (!Number.isFinite(Number(focusState.duration)) || Number(focusState.duration) <= 0) focusState.duration = 1500;
+  if (focusState.status === 'running' && Number(focusState.end) <= Date.now()) focusState = { status: 'done', duration: Number(focusState.duration) || 1500, remaining: 0 };
+  var focusNoticeShown = false;
+  function saveFocus() { put(KEYS.focusTimer, JSON.stringify(focusState)); }
+  function startFocus(minutes) {
+    minutes = Math.max(1, Math.min(180, Number(minutes) || 25));
+    var seconds = minutes * 60;
+    if (focusState.status === 'paused' && focusState.remaining > 0 && focusState.duration === seconds) {
+      focusState.end = Date.now() + focusState.remaining * 1000;
+      focusState.status = 'running';
+    } else {
+      focusState = { status: 'running', duration: seconds, remaining: seconds, end: Date.now() + seconds * 1000 };
+    }
+    focusNoticeShown = false; saveFocus(); updateFocusUI(); notify(minutes + '-minute focus session started');
+  }
+  function pauseFocus() {
+    if (focusState.status !== 'running') return;
+    focusState.remaining = Math.max(0, Math.ceil((focusState.end - Date.now()) / 1000));
+    focusState.status = 'paused'; delete focusState.end; saveFocus(); updateFocusUI(); notify('Focus session paused');
+  }
+  function resetFocus() {
+    focusState = { status: 'idle', duration: 1500, remaining: 1500 }; saveFocus(); updateFocusUI(); notify('Focus timer reset');
+  }
+  function updateFocusUI() {
+    var remaining = focusState.status === 'running' ? Math.max(0, Math.ceil((focusState.end - Date.now()) / 1000)) : Math.max(0, Number(focusState.remaining) || 0);
+    if (focusState.status === 'running') focusState.remaining = remaining;
+    var time = $('#keys-focus-time'); if (time) time.textContent = clock(remaining);
+    var status = $('#keys-focus-status');
+    if (status) status.textContent = focusState.status === 'running' ? 'IN SESSION' : focusState.status === 'paused' ? 'PAUSED' : focusState.status === 'done' ? 'COMPLETE' : 'READY WHEN YOU ARE';
+    var fill = $('#keys-focus-progress');
+    if (fill) fill.style.width = (focusState.duration ? Math.max(0, Math.min(100, (1 - remaining / focusState.duration) * 100)) : 0) + '%';
+    var pause = $('#keys-focus-pause'); if (pause) pause.textContent = focusState.status === 'running' ? 'Pause' : 'Resume';
+  }
+  function dailyBars() {
+    var root = $('#keys-home-week'); if (!root) return;
+    root.replaceChildren();
+    var days = [];
+    for (var i = 6; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+    var values = days.map(function (d) { var r = activity[dayKey(d)] || {}; return Math.max(0, Number(r.tracks) || 0); });
+    var max = Math.max(1, Math.max.apply(Math, values));
+    days.forEach(function (d, i) {
+      var cell = document.createElement('div'); cell.className = 'keys-home-day';
+      var bar = document.createElement('div'); bar.className = 'keys-home-day-bar';
+      var fill = document.createElement('span'); fill.style.height = Math.max(values[i] ? 10 : 4, values[i] / max * 100) + '%';
+      bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', values[i] + ' tracks on ' + d.toLocaleDateString()); bar.appendChild(fill);
+      var label = document.createElement('span'); label.className = 'keys-home-day-label'; label.textContent = ['S','M','T','W','T','F','S'][d.getDay()];
+      cell.appendChild(bar); cell.appendChild(label); root.appendChild(cell);
+    });
+  }
+  function updateFocusUIAndStats() {
+    updateFocusUI();
+    var sessionTime = $('#keys-home-session-time'); if (sessionTime) sessionTime.textContent = clock(sessionSeconds);
+    var sessionCount = $('#keys-home-session-tracks'); if (sessionCount) sessionCount.textContent = String(sessionTracks);
+    var sessionLabel = $('#keys-home-session-time'); if (sessionLabel) sessionLabel.textContent = 'Listening time this session: ' + clock(sessionSeconds) + ' · builds as you play';
+    var playCount = $('#keys-home-recent-count'); if (playCount) playCount.textContent = String($$('#content #quick .quick-tile').length);
+    var libraryCount = $('#keys-home-library-count'); if (libraryCount) libraryCount.textContent = String($$('#lib-list .lib-row').length);
+    var playlistCount = $('#keys-home-playlist-count'); if (playlistCount) playlistCount.textContent = String($$('#content .pcard[data-import="playlist"]').length);
+  }
+  function updateNowPlaying() {
+    var title = $('#np-title'), artist = $('#np-artist'), art = $('#np-art');
+    var outTitle = $('#keys-home-now-title'), outArtist = $('#keys-home-now-artist'), image = $('#keys-home-now-image'), empty = $('#keys-home-now-empty');
+    var name = title ? title.textContent.trim() : '';
+    var hasTrack = !!name && name !== 'Nothing playing';
+    if (outTitle) outTitle.textContent = hasTrack ? name : 'Your next favorite is waiting';
+    if (outArtist) outArtist.textContent = hasTrack && artist ? artist.textContent.trim() : 'Choose something from your library to get started';
+    if (empty) empty.hidden = hasTrack;
+    if (image && art) {
+      var bg = getComputedStyle(art).backgroundImage;
+      var match = bg && bg.match(/url\(["']?(.*?)["']?\)/i);
+      if (match && match[1]) { image.src = match[1]; image.hidden = false; }
+      else { image.removeAttribute('src'); image.hidden = true; }
+    }
+    var resume = $('#keys-home-resume'); if (resume) resume.innerHTML = hasTrack ? (isPlaying() ? '<i class="ri-pause-fill" aria-hidden="true"></i> Pause playback' : '<i class="ri-play-fill" aria-hidden="true"></i> Resume listening') : '<i class="ri-search-line" aria-hidden="true"></i> Find your first track';
+  }
+  function updateDashboard() {
+    var dash = $('#keys-home-studio');
+    if (!dash || !dash.isConnected) return;
+    updateNowPlaying(); updateFocusUIAndStats(); dailyBars();
+  }
+  function activateAction(action) {
+    if (action === 'resume') {
+      var title = currentTrackTitle();
+      if (title && title !== 'Nothing playing') clickFirst(['#np-play']);
+      else { var first = $('#content #quick .quick-tile'); if (first) first.click(); else searchView(); }
+    } else if (action === 'search') searchView();
+    else if (action === 'library') clickFirst(['.nav-item[data-view="library"]']);
+    else if (action === 'queue') clickFirst(['#x-open-queue', '#player .icon-btn[title*="Queue" i]']);
+    else if (action === 'lyrics') clickFirst(['#np-lyrics-btn', '#x-open-lyrics']);
+    else if (action === 'create') clickFirst(['.side-lib .lib-head .add', '.lib-head .add']);
+    else if (action === 'settings') clickFirst(['.stg-btn']);
+    else if (action === 'shuffle') {
+      var picks = $$('#content #quick .quick-tile');
+      if (picks.length) picks[Math.floor(Math.random() * picks.length)].click();
+      else notify('Play a few tracks to build your quick picks');
+    }
+    else if (action === 'theater') clickFirst(['#x-theater-open']);
+    else if (action === 'copy') {
+      var t = currentTrackTitle(), a = currentTrackArtist();
+      copyText((t && t !== 'Nothing playing' ? t : 'Nothing playing') + (a ? ' — ' + a : '') + '\nTHE CHASING KEYS');
+    }
+  }
+  function makeButton(action, icon, title, subtitle, extraClass) {
+    var button = document.createElement('button'); button.type = 'button'; button.className = 'keys-home-quick-btn' + (extraClass ? ' ' + extraClass : ''); button.setAttribute('data-keys-action', action);
+    var ic = document.createElement('span'); ic.className = 'keys-home-quick-icon'; ic.innerHTML = '<i class="' + icon + '" aria-hidden="true"></i>';
+    var copy = document.createElement('span'); copy.className = 'keys-home-quick-copy';
+    var strong = document.createElement('strong'); strong.textContent = title;
+    var small = document.createElement('small'); small.textContent = subtitle;
+    copy.appendChild(strong); copy.appendChild(small); button.appendChild(ic); button.appendChild(copy); return button;
+  }
+  function createDashboard() {
+    if (!isHome() || $('#keys-home-studio', content)) return;
+    var heading = $('h1.page-h', content); if (!heading) return;
+    var dash = document.createElement('section'); dash.className = 'keys-home-dash'; dash.id = 'keys-home-studio'; dash.setAttribute('aria-label', 'The Chasing Keys home dashboard');
+
+    var hero = document.createElement('section'); hero.className = 'keys-home-hero';
+    var copy = document.createElement('div'); copy.className = 'keys-home-copy';
+    var eyebrow = document.createElement('div'); eyebrow.className = 'keys-home-eyebrow'; eyebrow.textContent = 'YOUR LISTENING OVERVIEW';
+    var h2 = document.createElement('h2'); h2.className = 'keys-home-title'; h2.textContent = 'Good Keys, Good Caseoh';
+    var sub = document.createElement('p'); sub.className = 'keys-home-subtitle'; sub.textContent = 'Pick up where you left off, explore your library, or set aside a little time to focus.';
+    var heroActions = document.createElement('div'); heroActions.className = 'keys-home-hero-actions';
+    var resume = document.createElement('button'); resume.type = 'button'; resume.className = 'keys-home-btn primary'; resume.id = 'keys-home-resume'; resume.setAttribute('data-keys-action', 'resume');
+    var theater = document.createElement('button'); theater.type = 'button'; theater.className = 'keys-home-btn'; theater.setAttribute('data-keys-action', 'theater'); theater.innerHTML = '<i class="ri-fullscreen-line" aria-hidden="true"></i> Open theater';
+    var settings = document.createElement('button'); settings.type = 'button'; settings.className = 'keys-home-btn'; settings.setAttribute('data-keys-action', 'settings'); settings.innerHTML = '<i class="ri-sliders-3-line" aria-hidden="true"></i> Personalize';
+    heroActions.appendChild(resume); heroActions.appendChild(theater); heroActions.appendChild(settings);
+    copy.appendChild(eyebrow); copy.appendChild(h2); copy.appendChild(sub); copy.appendChild(heroActions);
+
+    var now = document.createElement('div'); now.className = 'keys-home-now';
+    var cover = document.createElement('div'); cover.className = 'keys-home-cover';
+    var img = document.createElement('img'); img.id = 'keys-home-now-image'; img.alt = 'Current track artwork'; img.hidden = true;
+    var fallback = document.createElement('span'); fallback.className = 'keys-home-cover-fallback'; fallback.innerHTML = '<i class="ri-headphone-line" aria-hidden="true"></i>';
+    cover.appendChild(img); cover.appendChild(fallback);
+    var nowMeta = document.createElement('div'); nowMeta.className = 'keys-home-now-meta';
+    var label = document.createElement('div'); label.className = 'keys-home-now-label'; label.innerHTML = '<span class="keys-home-live-dot"></span> NOW IN YOUR PLAYER';
+    var nowTitle = document.createElement('div'); nowTitle.className = 'keys-home-now-title'; nowTitle.id = 'keys-home-now-title'; nowTitle.textContent = 'Your next favorite is waiting';
+    var nowArtist = document.createElement('div'); nowArtist.className = 'keys-home-now-artist'; nowArtist.id = 'keys-home-now-artist'; nowArtist.textContent = 'Choose something from your library to get started';
+    var controls = document.createElement('div'); controls.className = 'keys-home-now-controls';
+    [['resume','ri-play-fill','Resume'],['lyrics','ri-quote-text','Lyrics'],['queue','ri-list-check-2','Queue'],['copy','ri-file-copy-line','Copy']].forEach(function (entry) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'keys-home-mini'; b.setAttribute('data-keys-action', entry[0]); b.setAttribute('aria-label', entry[2]); b.title = entry[2]; b.innerHTML = '<i class="' + entry[1] + '" aria-hidden="true"></i>'; controls.appendChild(b);
+    });
+    nowMeta.appendChild(label); nowMeta.appendChild(nowTitle); nowMeta.appendChild(nowArtist); nowMeta.appendChild(controls);
+    now.appendChild(cover); now.appendChild(nowMeta);
+    hero.appendChild(copy); hero.appendChild(now); dash.appendChild(hero);
+
+    var quickSection = document.createElement('section'); quickSection.className = 'keys-home-section keys-home-quick-section';
+    var quickHead = document.createElement('div'); quickHead.className = 'keys-home-section-head';
+    var quickTitle = document.createElement('h2'); quickTitle.className = 'keys-home-section-title'; quickTitle.textContent = 'Quick launch';
+    var quickNote = document.createElement('span'); quickNote.className = 'keys-home-section-note'; quickNote.textContent = 'One click to your next move'; quickHead.appendChild(quickTitle); quickHead.appendChild(quickNote);
+    var quickGrid = document.createElement('div'); quickGrid.className = 'keys-home-quick';
+    quickGrid.appendChild(makeButton('search','ri-search-line','Find music','Search songs and artists'));
+    quickGrid.appendChild(makeButton('library','ri-stack-line','Your library','Browse saved music'));
+    quickGrid.appendChild(makeButton('shuffle','ri-shuffle-line','Surprise me','Play a quick pick'));
+    quickGrid.appendChild(makeButton('queue','ri-list-check-2','Play queue','See what is next'));
+    quickGrid.appendChild(makeButton('create','ri-add-circle-line','New playlist','Build a collection'));
+    quickSection.appendChild(quickHead); quickSection.appendChild(quickGrid); dash.appendChild(quickSection);
+
+    var statsSection = document.createElement('section'); statsSection.className = 'keys-home-section keys-home-stats-section';
+    var statsHead = document.createElement('div'); statsHead.className = 'keys-home-section-head';
+    var statsTitle = document.createElement('h2'); statsTitle.className = 'keys-home-section-title'; statsTitle.textContent = 'Your listening snapshot';
+    var statsNote = document.createElement('span'); statsNote.className = 'keys-home-section-note'; statsNote.textContent = 'Live library & session counts'; statsHead.appendChild(statsTitle); statsHead.appendChild(statsNote);
+    var stats = document.createElement('div'); stats.className = 'keys-home-stats';
+    var statDefs = [
+      ['ri-history-line','Quick picks','keys-home-recent-count','0','Ready to play'],
+      ['ri-folder-music-line','Library items','keys-home-library-count','0','Available in your library'],
+      ['ri-play-list-2-line','Home playlists','keys-home-playlist-count','0','Shown on this page'],
+      ['ri-headphone-line','Session tracks','keys-home-session-tracks','0','Tracks started this session']
+    ];
+    statDefs.forEach(function (d) {
+      var card = document.createElement('article'); card.className = 'keys-home-stat';
+      var l = document.createElement('div'); l.className = 'keys-home-stat-label'; l.innerHTML = '<i class="' + d[0] + '" aria-hidden="true"></i> ' + d[1];
+      var v = document.createElement('strong'); v.className = 'keys-home-stat-value'; v.id = d[2]; v.textContent = d[3];
+      var f = document.createElement('small'); f.className = 'keys-home-stat-foot'; f.textContent = d[4];
+      card.appendChild(l); card.appendChild(v); card.appendChild(f); stats.appendChild(card);
+    });
+    statsSection.appendChild(statsHead); statsSection.appendChild(stats); dash.appendChild(statsSection);
+
+    var bottom = document.createElement('div'); bottom.className = 'keys-home-bottom';
+    var activityCard = document.createElement('section'); activityCard.className = 'keys-home-activity';
+    var activityTop = document.createElement('div'); activityTop.className = 'keys-home-activity-top';
+    var activityText = document.createElement('div');
+    var activityTitle = document.createElement('div'); activityTitle.className = 'keys-home-activity-title'; activityTitle.textContent = 'Your listening rhythm';
+    var activitySub = document.createElement('div'); activitySub.className = 'keys-home-activity-sub'; activitySub.id = 'keys-home-session-time'; activitySub.textContent = 'Listening time this session: 0:00 · builds as you play';
+    activityText.appendChild(activityTitle); activityText.appendChild(activitySub);
+    var copySummary = document.createElement('button'); copySummary.type = 'button'; copySummary.className = 'keys-home-mini'; copySummary.title = 'Copy listening summary'; copySummary.setAttribute('aria-label','Copy listening summary'); copySummary.setAttribute('data-keys-action','copy'); copySummary.innerHTML = '<i class="ri-file-copy-line" aria-hidden="true"></i>';
+    activityTop.appendChild(activityText); activityTop.appendChild(copySummary);
+    var week = document.createElement('div'); week.className = 'keys-home-week'; week.id = 'keys-home-week';
+    activityCard.appendChild(activityTop); activityCard.appendChild(week);
+
+    var focusCard = document.createElement('section'); focusCard.className = 'keys-home-focus';
+    focusCard.innerHTML = '<div class="keys-home-focus-head"><div class="keys-home-focus-title"><i class="ri-focus-3-line" aria-hidden="true"></i> Deep focus</div><span class="keys-home-focus-badge" id="keys-focus-status">READY WHEN YOU ARE</span></div>' +
+      '<div class="keys-home-focus-time" id="keys-focus-time">25:00</div>' +
+      '<div class="keys-home-focus-track"><span id="keys-focus-progress"></span></div>' +
+      '<div class="keys-home-focus-actions"><button type="button" data-focus-start="25">25 min</button><button type="button" data-focus-start="50">50 min</button><button type="button" id="keys-focus-pause">Pause</button><button type="button" id="keys-focus-reset">Reset</button></div>';
+    bottom.appendChild(activityCard); bottom.appendChild(focusCard); dash.appendChild(bottom);
+
+    heading.insertAdjacentElement('afterend', dash);
+    applyPreferences(); updateDashboard();
+  }
+
+  function applyPreferences() {
+    body.classList.toggle('keys-home-dashboard-off', !enabled(KEYS.dashboard, true));
+    body.classList.toggle('keys-home-hide-quick', !enabled(KEYS.quick, true));
+    body.classList.toggle('keys-home-hide-stats', !enabled(KEYS.stats, true));
+    body.classList.toggle('keys-home-hide-activity', !enabled(KEYS.activity, false));
+    body.classList.toggle('keys-home-hide-focus', !enabled(KEYS.focus, false));
+    var density = get(KEYS.density, 'studio');
+    body.classList.toggle('keys-home-density-compact', density === 'compact');
+    body.classList.toggle('keys-home-density-minimal', density === 'minimal');
+    var ambient = get(KEYS.ambient, 'cinematic');
+    body.classList.toggle('keys-home-ambient-off', ambient === 'off');
+    document.documentElement.style.setProperty('--keys-ambient-strength', ambient === 'off' ? '0' : ambient === 'subtle' ? '.055' : '.12');
+    var motion = get(KEYS.motion, 'balanced');
+    body.classList.toggle('keys-home-motion-subtle', motion === 'subtle');
+    body.classList.toggle('keys-home-motion-expressive', motion === 'expressive');
+    syncPreferenceControls();
+  }
+  function syncPreferenceControls() {
+    ['dashboard','quick','stats','activity','focus'].forEach(function (name) {
+      var button = $('#keys-pref-' + name); if (!button) return;
+      var key = KEYS[name]; var on = enabled(key, defaultHomeEnabled(name)); button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var icon = $('i:last-child', button); if (icon) icon.className = on ? 'ri-toggle-fill' : 'ri-toggle-line';
+    });
+    var density = $('#keys-pref-density'), ambient = $('#keys-pref-ambient'), motion = $('#keys-pref-motion');
+    if (density) density.value = get(KEYS.density, 'studio');
+    if (ambient) ambient.value = get(KEYS.ambient, 'cinematic');
+    if (motion) motion.value = get(KEYS.motion, 'balanced');
+  }
+  function setHomePref(name, value) { put(KEYS[name], value ? '1' : '0'); applyPreferences(); notify('Home ' + name + ' ' + (value ? 'shown' : 'hidden')); }
+  function addHomeSettings() {
+    var panel = $('#x-tools-panel'); if (!panel || $('#keys-home-preferences', panel)) return;
+    var section = document.createElement('section'); section.className = 'x-tools-section keys-home-settings'; section.id = 'keys-home-preferences';
+    var head = document.createElement('div'); head.className = 'x-tools-section-head';
+    var title = document.createElement('div'); title.className = 'x-tools-section-title'; title.innerHTML = '<i class="ri-layout-masonry-line" aria-hidden="true"></i> Home & experience';
+    var hint = document.createElement('span'); hint.className = 'x-tools-caption'; hint.textContent = 'Saved on this device';
+    head.appendChild(title); head.appendChild(hint); section.appendChild(head);
+    var grid = document.createElement('div'); grid.className = 'keys-home-setting-grid';
+    var toggles = [
+      ['dashboard','Home dashboard'],['quick','Quick launch'],['stats','Listening snapshot'],['activity','Listening rhythm'],['focus','Focus timer']
+    ];
+    toggles.forEach(function (item) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'x-tools-toggle'; b.id = 'keys-pref-' + item[0];
+      b.innerHTML = '<span>' + item[1] + '</span><i class="ri-toggle-fill" aria-hidden="true"></i>';
+      b.setAttribute('aria-pressed', enabled(KEYS[item[0]], defaultHomeEnabled(item[0])) ? 'true' : 'false');
+      b.addEventListener('click', function () { setHomePref(item[0], !enabled(KEYS[item[0]], defaultHomeEnabled(item[0]))); });
+      grid.appendChild(b);
+    });
+    section.appendChild(grid);
+    function selectRow(label, id, options) {
+      var row = document.createElement('label'); row.className = 'keys-home-setting-select'; row.setAttribute('for', id);
+      var text = document.createElement('span'); text.textContent = label;
+      var select = document.createElement('select'); select.id = id;
+      options.forEach(function (opt) { var o = document.createElement('option'); o.value = opt[0]; o.textContent = opt[1]; select.appendChild(o); });
+      row.appendChild(text); row.appendChild(select); section.appendChild(row); return select;
+    }
+    var density = selectRow('Home layout','keys-pref-density',[['studio','Studio'],['compact','Compact'],['minimal','Minimal']]);
+    var ambient = selectRow('Ambient backdrop','keys-pref-ambient',[['off','Off'],['subtle','Subtle'],['cinematic','Cinematic']]);
+    var motion = selectRow('Motion profile','keys-pref-motion',[['subtle','Subtle'],['balanced','Balanced'],['expressive','Expressive']]);
+    density.addEventListener('change', function () { put(KEYS.density, density.value); applyPreferences(); });
+    ambient.addEventListener('change', function () { put(KEYS.ambient, ambient.value); applyPreferences(); });
+    motion.addEventListener('change', function () { put(KEYS.motion, motion.value); applyPreferences(); });
+    var actions = document.createElement('div'); actions.className = 'keys-home-setting-actions';
+    var reset = document.createElement('button'); reset.type = 'button'; reset.textContent = 'Reset home layout';
+    reset.addEventListener('click', function () {
+      put(KEYS.dashboard,'1'); put(KEYS.quick,'1'); put(KEYS.stats,'1'); put(KEYS.activity,'0'); put(KEYS.focus,'0');
+      put(KEYS.density,'studio'); put(KEYS.ambient,'cinematic'); put(KEYS.motion,'balanced'); applyPreferences(); updateDashboard(); notify('Home layout reset');
+    });
+    var clear = document.createElement('button'); clear.type = 'button'; clear.textContent = 'Clear listening activity';
+    clear.addEventListener('click', function () { activity = {}; saveActivity(); sessionTracks = 0; sessionSeconds = 0; updateDashboard(); notify('Listening activity cleared'); });
+    actions.appendChild(reset); actions.appendChild(clear); section.appendChild(actions);
+    panel.appendChild(section); syncPreferenceControls();
+  }
+
+  /* Home actions are delegated so they survive a full content re-render. */
+  content.addEventListener('click', function (event) {
+    var action = event.target && event.target.closest ? event.target.closest('[data-keys-action]') : null;
+    if (action && content.contains(action)) { event.preventDefault(); activateAction(action.getAttribute('data-keys-action')); return; }
+    var start = event.target && event.target.closest ? event.target.closest('[data-focus-start]') : null;
+    if (start && content.contains(start)) { startFocus(Number(start.getAttribute('data-focus-start'))); }
+  });
+  content.addEventListener('click', function (event) {
+    var id = event.target && event.target.id;
+    if (id === 'keys-focus-pause') {
+      if (focusState.status === 'running') pauseFocus(); else if (focusState.status === 'paused') startFocus((focusState.duration || 1500) / 60); else startFocus(25);
+    } else if (id === 'keys-focus-reset') resetFocus();
+  });
+
+  /* Capture only visible player metadata and play state for a local session summary. */
+  window.setInterval(function () {
+    if (isPlaying()) {
+      sessionSeconds++;
+      todayRecord().seconds++;
+      if (sessionSeconds % 15 === 0) saveActivity();
+    }
+    if (focusState.status === 'running') {
+      var remaining = Math.max(0, Math.ceil((focusState.end - Date.now()) / 1000));
+      focusState.remaining = remaining;
+      if (!remaining) {
+        focusState.status = 'done'; delete focusState.end; saveFocus();
+        if (!focusNoticeShown) { notify('Focus session complete — nice work'); focusNoticeShown = true; }
+      }
+    }
+    if (focusState.status === 'running' && sessionSeconds % 5 === 0) saveFocus();
+    updateFocusUIAndStats();
+  }, 1000);
+
+  /* The home renderer replaces #content contents; mount after each Home render only. */
+  var mountRaf = 0;
+  function scheduleMount() {
+    if (mountRaf) return;
+    mountRaf = requestAnimationFrame(function () {
+      mountRaf = 0;
+      if (!isHome()) return;
+      if (!$('#keys-home-studio', content)) createDashboard();
+      addHomeSettings();
+      updateDashboard();
+    });
+  }
+  if (window.MutationObserver) new MutationObserver(function () { scheduleMount(); }).observe(content, { childList: true });
+  addHomeSettings();
+  scheduleMount();
+  /* Title and play-state updates refresh the featured player card. */
+  var title = $('#np-title'), artist = $('#np-artist'), icon = $('#np-play-icon'), artNode = $('#np-art');
+  [title, artist, icon].forEach(function (node) {
+    if (node && window.MutationObserver) new MutationObserver(function () { updateNowPlaying(); }).observe(node, { childList: true, characterData: true, subtree: true, attributes: true });
+  });
+  /* Some providers update the cover URL after title metadata; watch the art style too. */
+  if (artNode && window.MutationObserver) new MutationObserver(function () { updateNowPlaying(); }).observe(artNode, { attributes: true, attributeFilter: ['style', 'class'] });
+  window.addEventListener('resize', function () { updateDashboard(); }, { passive: true });
+  window.addEventListener('storage', function (event) { if (event && event.key && Object.keys(KEYS).some(function (k) { return KEYS[k] === event.key; })) { applyPreferences(); updateDashboard(); } });
+  window.addEventListener('pagehide', saveActivity, { once: true });
+
+  window.__keysHomeStudio = {
+    startFocus: startFocus,
+    pauseFocus: pauseFocus,
+    resetFocus: resetFocus,
+    refresh: updateDashboard,
+    applyPreferences: applyPreferences
+  };
+  window.__xeCmds = window.__xeCmds || [];
+  window.__xeCmds.push(
+    { i: 'ri-home-5-line', t: 'Open THE CHASING KEYS home', k: 'Home', f: function () { clickFirst(['.nav-item[data-view="home"]']); } },
+    { i: 'ri-focus-3-line', t: 'Start a 25-minute focus session', k: '25 min', f: function () { startFocus(25); } },
+    { i: 'ri-shuffle-line', t: 'Play a random quick pick', k: 'Shuffle', f: function () { activateAction('shuffle'); } },
+    { i: 'ri-file-copy-line', t: 'Copy listening session summary', k: 'Copy', f: function () { activateAction('copy'); } }
+  );
+  applyPreferences();
+})();
+</script>
 
 </body>
 </html>
